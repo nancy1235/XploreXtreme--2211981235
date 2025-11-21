@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Sign Up</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <style>
+    .toggle-link {
+      cursor: pointer;
+      color: blue;
+      text-decoration: underline;
+    }
+    .alert {
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="col-md-4">
+      <div id="alertContainer"></div>
+      <form id="authForm" class="p-4 border rounded bg-light shadow">
+        <h2 id="formTitle" class="text-center mb-4">Login</h2>
+        <div id="nameContainer" class="mb-3" style="display: none;">
+          <label for="authName" class="form-label">Full Name</label>
+          <input type="text" class="form-control" id="authName">
+        </div>
+        <div class="mb-3">
+          <label for="authEmail" class="form-label">Email address</label>
+          <input type="email" class="form-control" id="authEmail" aria-describedby="emailHelp">
+          <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+        </div>
+        <div class="mb-3">
+          <label for="authPassword" class="form-label">Password</label>
+          <input type="password" class="form-control" id="authPassword">
+        </div>
+        <div id="confirmPasswordContainer" class="mb-3" style="display: none;">
+          <label for="confirmPassword" class="form-label">Confirm Password</label>
+          <input type="password" class="form-control" id="confirmPassword">
+        </div>
+        <div class="mb-3 form-check">
+          <input type="checkbox" class="form-check-input" id="authCheck">
+          <label class="form-check-label" for="authCheck">Remember me</label>
+        </div>
+        <button type="submit" class="btn btn-primary w-100" id="authButton">Login</button>
+        <p class="text-center mt-3">
+          <span id="toggleText">Don't have an account?</span>
+          <span class="toggle-link" id="toggleLink">Sign Up</span>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE_URL = 'http://localhost:3000/auth';
+    
+    const formTitle = document.getElementById('formTitle');
+    const authButton = document.getElementById('authButton');
+    const toggleText = document.getElementById('toggleText');
+    const toggleLink = document.getElementById('toggleLink');
+    const confirmPasswordContainer = document.getElementById('confirmPasswordContainer');
+    const nameContainer = document.getElementById('nameContainer');
+    const authForm = document.getElementById('authForm');
+    const alertContainer = document.getElementById('alertContainer');
+
+    // Show alert messages
+    function showAlert(message, type = 'danger') {
+      alertContainer.innerHTML = `
+        <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+          ${message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      `;
+      setTimeout(() => {
+        alertContainer.innerHTML = '';
+      }, 5000);
+    }
+
+    // Toggle between login and signup
+    toggleLink.addEventListener('click', () => {
+      if (authButton.innerText === 'Login') {
+        formTitle.innerText = 'Sign Up';
+        authButton.innerText = 'Sign Up';
+        toggleText.innerText = 'Already have an account?';
+        toggleLink.innerText = 'Login';
+        confirmPasswordContainer.style.display = 'block';
+        nameContainer.style.display = 'block';
+      } else {
+        formTitle.innerText = 'Login';
+        authButton.innerText = 'Login';
+        toggleText.innerText = "Don't have an account?";
+        toggleLink.innerText = 'Sign Up';
+        confirmPasswordContainer.style.display = 'none';
+        nameContainer.style.display = 'none';
+      }
+      authForm.reset();
+      alertContainer.innerHTML = '';
+    });
+
+    // Handle form submission
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const isSignup = authButton.innerText === 'Sign Up';
+      
+      console.log('Form submitted:', { email, isSignup });
+      
+      // Validation
+      if (!email || !password) {
+        showAlert('Please fill in all required fields');
+        return;
+      }
+
+      if (isSignup) {
+        const name = document.getElementById('authName').value.trim();
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        
+        console.log('Signup validation:', { name, passwordLength: password.length, passwordsMatch: password === confirmPassword });
+        
+        if (!name) {
+          showAlert('Please enter your full name');
+          return;
+        }
+        
+        if (password.length < 6) {
+          showAlert('Password must be at least 6 characters long');
+          return;
+        }
+        
+        if (password !== confirmPassword) {
+          showAlert('Passwords do not match');
+          return;
+        }
+      }
+
+      // Disable button during request
+      authButton.disabled = true;
+      authButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+
+      try {
+        const endpoint = isSignup ? `${API_BASE_URL}/register` : `${API_BASE_URL}/login`;
+        const payload = isSignup 
+          ? { 
+              name: document.getElementById('authName').value.trim(),
+              email: email,
+              password: password
+            }
+          : { 
+              email: email,
+              password: password
+            };
+
+        console.log('Sending request to:', endpoint);
+        console.log('Payload:', { ...payload, password: '***' });
+
+        const response = await axios.post(endpoint, payload, {
+          headers: {
+            'Content-Type': 'application/json'
+          }
+        });
+
+        console.log('Response received:', response.data);
+
+        // Success
+        const { access_token, user } = response.data;
+        
+        // Store token
+        localStorage.setItem('access_token', access_token);
+        localStorage.setItem('user', JSON.stringify(user));
+        
+        console.log('Token stored, redirecting...');
+        
+        showAlert(
+          `${isSignup ? 'Registration' : 'Login'} successful! Welcome ${user.name || user.email}!`,
+          'success'
+        );
+        
+          // Redirect based on user role after 1.5 seconds
+        setTimeout(() => {
+            if (isSignup) {
+              // After signup, redirect to login
+              window.location.href = 'login-signup.html';
+            } else {
+              // After login, redirect based on role
+              if (user.role === 'ADMIN') {
+                window.location.href = 'admin-dashboard.html';
+              } else {
+                window.location.href = 'user-dashboard.html';
+              }
+            }
+        }, 1500);
+
+      } catch (error) {
+        console.error('Auth error:', error);
+        console.error('Error response:', error.response);
+        
+        if (error.response) {
+          // Server responded with error
+          const errorMessage = error.response.data.message || error.response.data.error || 'An error occurred';
+          showAlert(errorMessage);
+        } else if (error.request) {
+          // Request made but no response
+          showAlert('Unable to connect to server. Please make sure the backend is running on http://localhost:3000');
+        } else {
+          // Something else happened
+          showAlert('An unexpected error occurred. Please try again.');
+        }
+      } finally {
+        // Re-enable button
+        authButton.disabled = false;
+        authButton.innerText = isSignup ? 'Sign Up' : 'Login';
+      }
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous">
+  </script>
+</body>
+</html>

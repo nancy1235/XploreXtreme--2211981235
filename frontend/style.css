@@ -1,0 +1,14 @@
+.custom-card {
+    background-color: #000; 
+    color: #fff; 
+    border-radius: 1rem; 
+    min-height: 200px; 
+  }
+  .custom-card h5 {
+    font-size: 1.6rem; 
+  }
+  .custom-card p,
+  .custom-card li {
+    font-size: 1.2rem;
+  }
+  

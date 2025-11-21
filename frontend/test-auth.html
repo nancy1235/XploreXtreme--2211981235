@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth Test - WITH VISUAL FEEDBACK</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <style>
+    .toggle-link {
+      cursor: pointer;
+      color: blue;
+      text-decoration: underline;
+    }
+    .debug-box {
+      background: #f0f0f0;
+      border: 2px solid #333;
+      padding: 10px;
+      margin: 10px 0;
+      font-family: monospace;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col-md-6">
+        <div id="alertContainer"></div>
+        <form id="authForm" class="p-4 border rounded bg-light shadow">
+          <h2 id="formTitle" class="text-center mb-4">Login</h2>
+          
+          <!-- NAME FIELD - VISIBLE IN SIGNUP MODE -->
+          <div id="nameContainer" class="mb-3" style="display: none; background: yellow; padding: 10px;">
+            <label for="authName" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="authName" placeholder="Enter your full name">
+          </div>
+          
+          <div class="mb-3">
+            <label for="authEmail" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="authEmail" placeholder="test@example.com">
+          </div>
+          
+          <div class="mb-3">
+            <label for="authPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="authPassword" placeholder="test123">
+          </div>
+          
+          <!-- CONFIRM PASSWORD - VISIBLE IN SIGNUP MODE -->
+          <div id="confirmPasswordContainer" class="mb-3" style="display: none; background: yellow; padding: 10px;">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <input type="password" class="form-control" id="confirmPassword" placeholder="test123">
+          </div>
+          
+          <button type="submit" class="btn btn-primary w-100" id="authButton">Login</button>
+          
+          <p class="text-center mt-3">
+            <span id="toggleText">Don't have an account?</span>
+            <span class="toggle-link" id="toggleLink">Sign Up</span>
+          </p>
+        </form>
+      </div>
+      
+      <!-- DEBUG PANEL -->
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header bg-dark text-white">
+            <h5>🔍 Debug Console</h5>
+          </div>
+          <div class="card-body">
+            <div id="debugConsole" class="debug-box" style="max-height: 500px; overflow-y: auto;">
+              <div>Waiting for action...</div>
+            </div>
+            <button class="btn btn-sm btn-secondary mt-2" onclick="document.getElementById('debugConsole').innerHTML = ''">Clear</button>
+          </div>
+        </div>
+        
+        <div class="card mt-3">
+          <div class="card-header bg-info text-white">
+            <h6>Backend Status</h6>
+          </div>
+          <div class="card-body">
+            <div id="backendStatus">Checking...</div>
+            <button class="btn btn-sm btn-primary mt-2" onclick="checkBackend()">Check Backend</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE_URL = 'http://localhost:3000/auth';
+    
+    // Debug logger
+    function log(message, type = 'info') {
+      const debugConsole = document.getElementById('debugConsole');
+      const timestamp = new Date().toLocaleTimeString();
+      const color = type === 'error' ? 'red' : type === 'success' ? 'green' : 'black';
+      debugConsole.innerHTML += `<div style="color: ${color};">[${timestamp}] ${message}</div>`;
+      debugConsole.scrollTop = debugConsole.scrollHeight;
+      console.log(message);
+    }
+    
+    // Check backend status
+    async function checkBackend() {
+      log('Checking backend at http://localhost:3000...');
+      document.getElementById('backendStatus').innerHTML = 'Checking...';
+      try {
+        const response = await axios.get('http://localhost:3000/');
+        document.getElementById('backendStatus').innerHTML = `<span class="text-success">✅ Backend is running!</span><br>Response: ${response.data}`;
+        log('Backend is running!', 'success');
+      } catch (error) {
+        document.getElementById('backendStatus').innerHTML = `<span class="text-danger">❌ Backend is NOT running</span><br>Start it with: npm run start:dev`;
+        log('Backend is NOT running!', 'error');
+      }
+    }
+    
+    const formTitle = document.getElementById('formTitle');
+    const authButton = document.getElementById('authButton');
+    const toggleText = document.getElementById('toggleText');
+    const toggleLink = document.getElementById('toggleLink');
+    const confirmPasswordContainer = document.getElementById('confirmPasswordContainer');
+    const nameContainer = document.getElementById('nameContainer');
+    const authForm = document.getElementById('authForm');
+    const alertContainer = document.getElementById('alertContainer');
+
+    // Show alert messages
+    function showAlert(message, type = 'danger') {
+      log(`Alert: ${message}`, type === 'success' ? 'success' : 'error');
+      alertContainer.innerHTML = `
+        <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+          ${message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      `;
+    }
+
+    // Toggle between login and signup
+    toggleLink.addEventListener('click', () => {
+      if (authButton.innerText === 'Login') {
+        log('Switched to SIGNUP mode');
+        formTitle.innerText = 'Sign Up';
+        authButton.innerText = 'Sign Up';
+        toggleText.innerText = 'Already have an account?';
+        toggleLink.innerText = 'Login';
+        confirmPasswordContainer.style.display = 'block';
+        nameContainer.style.display = 'block';
+        log('Name field should now be VISIBLE (yellow background)');
+      } else {
+        log('Switched to LOGIN mode');
+        formTitle.innerText = 'Login';
+        authButton.innerText = 'Login';
+        toggleText.innerText = "Don't have an account?";
+        toggleLink.innerText = 'Sign Up';
+        confirmPasswordContainer.style.display = 'none';
+        nameContainer.style.display = 'none';
+        log('Name field is now HIDDEN');
+      }
+      authForm.reset();
+      alertContainer.innerHTML = '';
+    });
+
+    // Handle form submission
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const isSignup = authButton.innerText === 'Sign Up';
+      
+      log(`📝 Form submitted - Mode: ${isSignup ? 'SIGNUP' : 'LOGIN'}`);
+      log(`Email: ${email}, Password length: ${password.length}`);
+
+      if (isSignup) {
+        const name = document.getElementById('authName').value.trim();
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        log(`Name: "${name}", Password match: ${password === confirmPassword}`);
+        
+        if (!name) {
+          showAlert('Please enter your full name');
+          return;
+        }
+        if (password.length < 6) {
+          showAlert('Password must be at least 6 characters');
+          return;
+        }
+        if (password !== confirmPassword) {
+          showAlert('Passwords do not match');
+          return;
+        }
+      }
+
+      authButton.disabled = true;
+      authButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+      log('Sending request...');
+
+      try {
+        const endpoint = isSignup ? `${API_BASE_URL}/register` : `${API_BASE_URL}/login`;
+        const payload = isSignup 
+          ? { name: document.getElementById('authName').value.trim(), email, password }
+          : { email, password };
+
+        log(`📤 POST ${endpoint}`);
+        log(`Payload: ${JSON.stringify({ ...payload, password: '***' })}`);
+
+        const response = await axios.post(endpoint, payload);
+        log(`✅ SUCCESS! Response:`, 'success');
+        log(JSON.stringify(response.data, null, 2), 'success');
+
+        const { access_token, user } = response.data;
+        localStorage.setItem('access_token', access_token);
+        localStorage.setItem('user', JSON.stringify(user));
+        
+        showAlert(`${isSignup ? 'Registration' : 'Login'} successful! Welcome ${user.name}!`, 'success');
+        log('Token saved. Redirecting in 2 seconds...', 'success');
+        
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 2000);
+
+      } catch (error) {
+        log('❌ ERROR:', 'error');
+        if (error.response) {
+          log(`Server error: ${JSON.stringify(error.response.data)}`, 'error');
+          showAlert(error.response.data.message || 'Server error');
+        } else if (error.request) {
+          log('No response from server - Backend not running!', 'error');
+          showAlert('Backend not running! Start it with: npm run start:dev');
+        } else {
+          log(`Error: ${error.message}`, 'error');
+          showAlert('Unexpected error');
+        }
+      } finally {
+        authButton.disabled = false;
+        authButton.innerText = isSignup ? 'Sign Up' : 'Login';
+      }
+    });
+    
+    // Auto-check backend on load
+    window.addEventListener('load', () => {
+      log('Page loaded');
+      checkBackend();
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

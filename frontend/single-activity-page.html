@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="single-activity-page.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid my-4">
+        <div class="row">
+          <!-- Large featured image (50% width) -->
+          <div class="col-md-6 mb-3 mb-md-0">
+            <div class="position-relative feature-image-container">
+              <img src="/images/single-page-scuba.jpg" alt="Scuba Diving Featured Image" class="img-fluid rounded w-100 h-100 object-fit-cover">
+              <div class="position-absolute bottom-0 start-0 p-3 bg-dark bg-opacity-50 text-white rounded-bottom w-100">
+                <h3 class="mb-0">Scuba Diving Adventure</h3>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 4 smaller images in a 2x2 grid (50% width total) -->
+          <div class="col-md-6">
+            <div class="row g-3 small-images-container">
+              <!-- First row of smaller images -->
+              <div class="col-6">
+                <img src="/images/offer-scuba-diving.jpg" alt="Scuba Diving Image 1" class="img-fluid rounded w-100 h-100 object-fit-cover">
+              </div>
+              <div class="col-6">
+                <img src="/images/single-page-scuba4.jpg" alt="Scuba Diving Image 2" class="img-fluid rounded w-100 h-100 object-fit-cover">
+              </div>
+              
+              <!-- Second row of smaller images -->
+              <div class="col-6">
+                <img src="/images/single-page-scuba2.jpg" alt="Scuba Diving Image 3" class="img-fluid rounded w-100 h-100 object-fit-cover">
+              </div>
+              <div class="col-6">
+                <img src="/images/single-page-scuba3.jpg" alt="Scuba Diving Image 4" class="img-fluid rounded w-100 h-100 object-fit-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+<!-- Activity Highlights and Summary Section -->
+<section class="activity-details py-5">
+  <div class="container">
+    <!-- Activity Highlights -->
+    <div class="row mb-5">
+      <div class="col-12">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h2 class="card-title border-bottom pb-3 mb-4 text-primary">
+              <i class="bi bi-stars me-2"></i>Scuba Diving Highlights
+            </h2>
+            <div class="row">
+              <div class="col-md-6 col-lg-4 mb-3">
+                <div class="d-flex align-items-center">
+                  <div class="highlight-icon bg-primary bg-opacity-10 p-3 rounded-circle me-3">
+                    <i class="bi bi-water text-primary fs-4"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-1">Pristine Coral Gardens</h5>
+                    <p class="mb-0 text-muted">Explore vibrant underwater ecosystems</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4 mb-3">
+                <div class="d-flex align-items-center">
+                  <div class="highlight-icon bg-primary bg-opacity-10 p-3 rounded-circle me-3">
+                    <i class="bi bi-shield-check text-primary fs-4"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-1">PADI Certified Guides</h5>
+                    <p class="mb-0 text-muted">Learn from experienced professionals</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4 mb-3">
+                <div class="d-flex align-items-center">
+                  <div class="highlight-icon bg-primary bg-opacity-10 p-3 rounded-circle me-3">
+                    <i class="bi bi-clock-history text-primary fs-4"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-1">60-Minute Dives</h5>
+                    <p class="mb-0 text-muted">Extended underwater exploration time</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4 mb-3">
+                <div class="d-flex align-items-center">
+                  <div class="highlight-icon bg-primary bg-opacity-10 p-3 rounded-circle me-3">
+                    <i class="bi bi-camera text-primary fs-4"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-1">Underwater Photography</h5>
+                    <p class="mb-0 text-muted">Capture unforgettable memories</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4 mb-3">
+                <div class="d-flex align-items-center">
+                  <div class="highlight-icon bg-primary bg-opacity-10 p-3 rounded-circle me-3">
+                    <i class="bi bi-gear text-primary fs-4"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-1">All Equipment Included</h5>
+                    <p class="mb-0 text-muted">Professional-grade diving gear</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4 mb-3">
+                <div class="d-flex align-items-center">
+                  <div class="highlight-icon bg-primary bg-opacity-10 p-3 rounded-circle me-3">
+                    <i class="bi bi-patch-check text-primary fs-4"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-1">No Experience Required</h5>
+                    <p class="mb-0 text-muted">Perfect for first-time divers</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity Summary -->
+    <div class="row">
+      <div class="col-12">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h2 class="card-title border-bottom pb-3 mb-4 text-primary">
+              <i class="bi bi-info-circle me-2"></i>Summary View
+            </h2>
+            
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <div class="summary-text">
+                  <p class="lead">Experience the breathtaking underwater world with our premium scuba diving adventure at Coral Bay.</p>
+                  <p>Dive into crystal-clear waters teeming with exotic marine life and colorful coral formations. Our PADI-certified instructors will guide you through this magical underwater journey, ensuring both safety and maximum enjoyment.</p>
+                  <p>Whether you're a first-time diver or an experienced enthusiast, our customized programs cater to all skill levels. The adventure includes comprehensive training, top-quality equipment, and boat transportation to the best diving spots.</p>
+                  
+                  <div class="mt-4">
+                    <div class="d-flex flex-wrap gap-3">
+                      <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary py-2 px-3 fs-6">
+                        <i class="bi bi-graph-up me-1"></i> Difficulty: Beginner to Advanced
+                      </span>
+                      <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary py-2 px-3 fs-6">
+                        <i class="bi bi-clock me-1"></i> Duration: 3-4 Hours
+                      </span>
+                      <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary py-2 px-3 fs-6">
+                        <i class="bi bi-geo-alt me-1"></i> Location: Coral Bay
+                      </span>
+                      <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary py-2 px-3 fs-6">
+                        <i class="bi bi-calendar-event me-1"></i> Available: Year-round
+                      </span>
+                      <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary py-2 px-3 fs-6">
+                        <i class="bi bi-people me-1"></i> Group Size: Max 8 People
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-lg-5">
+                <div class="card h-100 border-0 bg-primary bg-opacity-10">
+                  <div class="card-body p-4">
+                    <h4 class="border-bottom pb-3 mb-3 text-primary"><i class="bi bi-check2-circle me-2"></i>Why Choose This Adventure</h4>
+                    <ul class="list-group list-group-flush bg-transparent">
+                      <li class="list-group-item bg-transparent border-0 ps-0 py-2 d-flex">
+                        <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                        <span>Access to stunning, protected marine reserves</span>
+                      </li>
+                      <li class="list-group-item bg-transparent border-0 ps-0 py-2 d-flex">
+                        <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                        <span>Small groups for personalized attention</span>
+                      </li>
+                      <li class="list-group-item bg-transparent border-0 ps-0 py-2 d-flex">
+                        <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                        <span>Comprehensive safety briefing and training</span>
+                      </li>
+                      <li class="list-group-item bg-transparent border-0 ps-0 py-2 d-flex">
+                        <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                        <span>High-quality diving equipment provided</span>
+                      </li>
+                      <li class="list-group-item bg-transparent border-0 ps-0 py-2 d-flex">
+                        <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                        <span>Underwater photos included in premium package</span>
+                      </li>
+                      <li class="list-group-item bg-transparent border-0 ps-0 py-2 d-flex">
+                        <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                        <span>Post-dive refreshments and debriefing</span>
+                      </li>
+                    </ul>
+                    <div class="mt-3">
+                      <a href="#booking-section" class="btn btn-primary w-100 py-2">Book This Adventure</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Inclusions and Exclusions Section -->
+<section class="inclusions-exclusions py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 mb-4">
+        <h2 class="section-title text-center position-relative pb-3">
+          <span class="bg-white px-3">What to Expect</span>
+          <div class="divider-line"></div>
+        </h2>
+      </div>
+    </div>
+    
+    <div class="row g-4">
+      <!-- Inclusions Card -->
+      <div class="col-md-6">
+        <div class="card h-100 border-0 shadow-sm inclusion-card">
+          <div class="card-header bg-success bg-opacity-10 border-0 py-3">
+            <h3 class="text-success mb-0">
+              <i class="bi bi-check-circle-fill me-2"></i>Inclusions
+            </h3>
+          </div>
+          <div class="card-body p-4">
+            <ul class="list-group list-group-flush inclusion-list">
+              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
+                <i class="bi bi-check2-circle text-success fs-4 me-3 mt-1"></i>
+                <div>
+                  <h5 class="mb-1">Professional Equipment</h5>
+                  <p class="mb-0 text-muted">Complete scuba gear including wetsuit, BCD, regulator, mask, fins, and tank</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
+                <i class="bi bi-check2-circle text-success fs-4 me-3 mt-1"></i>
+                <div>
+                  <h5 class="mb-1">PADI Certified Instructors</h5>
+                  <p class="mb-0 text-muted">Expert guidance from experienced diving professionals</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
+                <i class="bi bi-check2-circle text-success fs-4 me-3 mt-1"></i>
+                <div>
+                  <h5 class="mb-1">Boat Transportation</h5>
+                  <p class="mb-0 text-muted">Round-trip transportation to and from the diving site</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
+                <i class="bi bi-check2-circle text-success fs-4 me-3 mt-1"></i>
+                <div>
+                  <h5 class="mb-1">Safety Briefing</h5>
+                  <p class="mb-0 text-muted">Comprehensive pre-dive instruction and safety protocols</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
+                <i class="bi bi-check2-circle text-success fs-4 me-3 mt-1"></i>
+                <div>
+                  <h5 class="mb-1">Light Refreshments</h5>
+                  <p class="mb-0 text-muted">Water, fruit, and snacks available on the boat</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
+                <i class="bi bi-check2-circle text-success fs-4 me-3 mt-1"></i>
+                <div>
+                  <h5 class="mb-1">Basic Photography</h5>
+                  <p class="mb-0 text-muted">Shared underwater photos of your group experience</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
+                <i class="bi bi-check2-circle text-success fs-4 me-3 mt-1"></i>
+                <div>
+                  <h5 class="mb-1">Diving Certificate</h5>
+                  <p class="mb-0 text-muted">Digital certificate of your diving experience</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Exclusions Card -->
+      <div class="col-md-6">
+        <div class="card h-100 border-0 shadow-sm exclusion-card">
+          <div class="card-header bg-danger bg-opacity-10 border-0 py-3">
+            <h3 class="text-danger mb-0">
+              <i class="bi bi-x-circle-fill me-2"></i>Exclusions
+            </h3>
+          </div>
+          <div class="card-body p-4">
+            <ul class="list-group list-group-flush exclusion-list">
+              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
+                <i class="bi bi-x-circle text-danger fs-4 me-3 mt-1"></i>
+                <div>
+                  <h5 class="mb-1">Hotel Transfers</h5>
+                  <p class="mb-0 text-muted">Transportation to and from your accommodation is not included</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
+                <i class="bi bi-x-circle text-danger fs-4 me-3 mt-1"></i>
+                <div>
+                  <h5 class="mb-1">Personal Underwater Camera</h5>
+                  <p class="mb-0 text-muted">Personal cameras available for rent at additional cost</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
+                <i class="bi bi-x-circle text-danger fs-4 me-3 mt-1"></i>
+                <div>
+                  <h5 class="mb-1">Specialty Dive Insurance</h5>
+                  <p class="mb-0 text-muted">Additional insurance coverage is recommended but not included</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
+                <i class="bi bi-x-circle text-danger fs-4 me-3 mt-1"></i>
+                <div>
+                  <h5 class="mb-1">PADI Certification Course</h5>
+                  <p class="mb-0 text-muted">This is an experience dive, not a certification course</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
+                <i class="bi bi-x-circle text-danger fs-4 me-3 mt-1"></i>
+                <div>
+                  <h5 class="mb-1">Meals</h5>
+                  <p class="mb-0 text-muted">Full meals are not provided, only light refreshments</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
+                <i class="bi bi-x-circle text-danger fs-4 me-3 mt-1"></i>
+                <div>
+                  <h5 class="mb-1">Personal Expenses</h5>
+                  <p class="mb-0 text-muted">Additional services, tips, and personal items</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
+                <i class="bi bi-exclamation-triangle text-warning fs-4 me-3 mt-1"></i>
+                <div class="border-start ps-3 border-warning">
+                  <h5 class="mb-1 text-warning">Important Note</h5>
+                  <p class="mb-0">Participants must be at least 10 years old and meet basic fitness requirements. Medical clearance may be required for certain conditions.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Additional Notes -->
+    <div class="row mt-4">
+      <div class="col-12">
+        <div class="card border-0 bg-light">
+          <div class="card-body p-4">
+            <h4 class="d-flex align-items-center">
+              <i class="bi bi-info-circle-fill text-primary me-2"></i>
+              Additional Information
+            </h4>
+            <div class="row g-4 mt-2">
+              <div class="col-md-6">
+                <div class="d-flex">
+                  <div class="flex-shrink-0">
+                    <i class="bi bi-person-check fs-3 text-primary"></i>
+                  </div>
+                  <div class="ms-3">
+                    <h5>Participant Requirements</h5>
+                    <ul class="ps-3">
+                      <li>Basic swimming ability required</li>
+                      <li>Minimum age: 10 years (with guardian)</li>
+                      <li>Adult supervision required for minors</li>
+                      <li>Maximum weight: 120kg (264lbs)</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex">
+                  <div class="flex-shrink-0">
+                    <i class="bi bi-clock-history fs-3 text-primary"></i>
+                  </div>
+                  <div class="ms-3">
+                    <h5>What to Bring</h5>
+                    <ul class="ps-3">
+                      <li>Swimwear (worn under wetsuit)</li>
+                      <li>Towel for after the dive</li>
+                      <li>Sunscreen and hat</li>
+                      <li>Personal ID document</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Booking Form Section -->
+<section id="booking-section" class="booking-form py-5 bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="card border-0 shadow">
+          <div class="card-body p-0">
+            <div class="row g-0">
+              <!-- Form Left Side - Image and Summary -->
+              <div class="col-lg-5 d-none d-lg-block">
+                <div class="booking-image h-100 position-relative">
+                  <div class="overlay d-flex flex-column justify-content-end p-4 text-white">
+                    <h3 class="mb-4">Book Your Scuba Adventure</h3>
+                    <div class="quick-info mb-2">
+                      <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-calendar-check fs-4 me-3"></i>
+                        <div>
+                          <h5 class="mb-0">Availability</h5>
+                          <p class="mb-0">Daily, 8:00 AM & 1:00 PM</p>
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-people fs-4 me-3"></i>
+                        <div>
+                          <h5 class="mb-0">Group Size</h5>
+                          <p class="mb-0">2-8 participants per group</p>
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-clock fs-4 me-3"></i>
+                        <div>
+                          <h5 class="mb-0">Duration</h5>
+                          <p class="mb-0">3-4 hours total experience</p>
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center">
+                        <i class="bi bi-currency-dollar fs-4 me-3"></i>
+                        <div>
+                          <h5 class="mb-0">Price</h5>
+                          <p class="mb-0">From $149 per person</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Form Right Side - Booking Form -->
+              <div class="col-lg-7">
+                <div class="p-4 p-md-5">
+                  <h2 class="mb-4">Reserve Your Spot</h2>
+                  <form id="booking-form">
+                    <!-- Personal Information -->
+                    <div class="row mb-4">
+                      <div class="col-12">
+                        <h5 class="form-section-title">
+                          <i class="bi bi-person-circle me-2"></i>Personal Information
+                        </h5>
+                      </div>
+                      
+                      <div class="col-md-6 mb-3">
+                        <label for="firstName" class="form-label">First Name*</label>
+                        <input type="text" class="form-control" id="firstName" required>
+                      </div>
+                      
+                      <div class="col-md-6 mb-3">
+                        <label for="lastName" class="form-label">Last Name*</label>
+                        <input type="text" class="form-control" id="lastName" required>
+                      </div>
+                      
+                      <div class="col-md-6 mb-3">
+                        <label for="email" class="form-label">Email Address*</label>
+                        <input type="email" class="form-control" id="email" required>
+                      </div>
+                      
+                      <div class="col-md-6 mb-3">
+                        <label for="phone" class="form-label">Phone Number*</label>
+                        <input type="tel" class="form-control" id="phone" required>
+                      </div>
+                    </div>
+                    
+                    <!-- Booking Details -->
+                    <div class="row mb-4">
+                      <div class="col-12">
+                        <h5 class="form-section-title">
+                          <i class="bi bi-calendar-event me-2"></i>Booking Details
+                        </h5>
+                      </div>
+                      
+                      <div class="col-md-6 mb-3">
+                        <label for="activityDate" class="form-label">Preferred Date*</label>
+                        <input type="date" class="form-control" id="activityDate" required min="2025-03-14">
+                      </div>
+                      
+                      <div class="col-md-6 mb-3">
+                        <label for="timeSlot" class="form-label">Time Slot*</label>
+                        <select class="form-select" id="timeSlot" required>
+                          <option value="" selected disabled>Select time slot</option>
+                          <option value="morning">Morning (8:00 AM)</option>
+                          <option value="afternoon">Afternoon (1:00 PM)</option>
+                        </select>
+                      </div>
+                      
+                      <div class="col-md-6 mb-3">
+                        <label for="participants" class="form-label">Number of Participants*</label>
+                        <select class="form-select" id="participants" required>
+                          <option value="" selected disabled>Select number</option>
+                          <option value="1">1 Person</option>
+                          <option value="2">2 People</option>
+                          <option value="3">3 People</option>
+                          <option value="4">4 People</option>
+                          <option value="5">5 People</option>
+                          <option value="6">6 People</option>
+                          <option value="7">7 People</option>
+                          <option value="8">8 People</option>
+                        </select>
+                      </div>
+                      
+                      <div class="col-md-6 mb-3">
+                        <label for="experienceLevel" class="form-label">Experience Level</label>
+                        <select class="form-select" id="experienceLevel">
+                          <option value="beginner" selected>Beginner (No Experience)</option>
+                          <option value="intermediate">Intermediate (Some Experience)</option>
+                          <option value="advanced">Advanced (Certified Diver)</option>
+                        </select>
+                      </div>
+                    </div>
+                    
+                    <!-- Additional Information -->
+                    <div class="row mb-4">
+                      <div class="col-12">
+                        <h5 class="form-section-title">
+                          <i class="bi bi-info-circle me-2"></i>Additional Information
+                        </h5>
+                      </div>
+                      
+                      <div class="col-12 mb-3">
+                        <label for="specialRequests" class="form-label">Special Requests or Notes</label>
+                        <textarea class="form-control" id="specialRequests" rows="3" placeholder="Any medical conditions, dietary restrictions, or special requests..."></textarea>
+                      </div>
+                      
+                      <div class="col-12 mb-3">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="equipmentRental" checked>
+                          <label class="form-check-label" for="equipmentRental">
+                            I'll need full equipment rental (included in price)
+                          </label>
+                        </div>
+                      </div>
+                      
+                      <div class="col-12 mb-3">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="photoPackage">
+                          <label class="form-check-label" for="photoPackage">
+                            Add premium photo package (+$30)
+                          </label>
+                        </div>
+                      </div>
+                      
+                      <div class="col-12">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                          <label class="form-check-label" for="termsCheck">
+                            I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">terms and conditions</a>*
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <div class="row">
+                      <div class="col-12">
+                        <button type="submit" class="btn btn-primary py-3 px-4 w-100">
+                          <i class="bi bi-calendar-check me-2"></i>Book Now
+                        </button>
+                        <div class="mt-3 text-center text-muted small">
+                          <i class="bi bi-lock me-1"></i>Secure booking - No credit card required to reserve
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Terms Modal -->
+  <div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="termsModalLabel">Terms and Conditions</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <h6>Booking Policy</h6>
+          <p>Your reservation will be confirmed upon submission of this form. Payment details will be collected separately.</p>
+          
+          <h6>Cancellation Policy</h6>
+          <p>Free cancellation up to 48 hours before the scheduled activity. Cancellations within 48 hours are subject to a 50% charge.</p>
+          
+          <h6>Health & Safety</h6>
+          <p>Participants must be in good health and may be required to sign a liability waiver before the activity. Certain medical conditions may disqualify participation.</p>
+          
+          <h6>Weather Conditions</h6>
+          <p>Activities may be rescheduled due to adverse weather conditions. In such cases, you will be offered alternative dates or a full refund.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">I Understand</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

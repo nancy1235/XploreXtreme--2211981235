@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adventure Offers | XploreXtreme</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .hero-section {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://source.unsplash.com/1600x900/?adventure,mountains');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 50px;
+        }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+    
+    .search-input {
+      padding-right: 40px;
+      border-radius: 30px;
+      border: 2px solid #e9ecef;
+      padding: 12px 20px;
+      font-size: 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .search-btn {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #6c757d;
+      font-size: 1.2rem;
+    }
+    
+    .search-btn:hover {
+      color: #28a745;
+    }
+    
+    .activity-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .activity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+    }
+    
+    .activity-image {
+      height: 250px;
+      object-fit: cover;
+      width: 100%;
+    }
+    
+    
+    /* Enhanced card styles */
+    .offer-card {
+      transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+      border-radius: 12px;
+      overflow: hidden;
+      border: none;
+    }
+    
+    .offer-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    
+    .offer-card .card-img-top {
+      height: 220px;
+      object-fit: cover;
+      transition: all 0.5s ease;
+    }
+    
+    .offer-card:hover .card-img-top {
+      filter: brightness(1.05);
+    }
+    
+    /* Button styles */
+    .book-now-btn {
+      padding: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+      background-color: #28a745;
+      border-color: #28a745;
+    }
+    
+    .book-now-btn:hover {
+      background-color: #218838;
+      border-color: #1e7e34;
+      box-shadow: 0 4px 8px rgba(33, 136, 56, 0.2);
+    }
+    
+    .book-now-btn:active {
+      transform: scale(0.98);
+    }
+    
+    /* View all button */
+    .view-all-btn {
+      font-weight: 600;
+      letter-spacing: 1px;
+      border-width: 2px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      padding: 10px 24px;
+    }
+    
+    .view-all-btn:hover {
+      background-color: #28a745;
+      color: white;
+      border-color: #28a745;
+      box-shadow: 0 4px 12px rgba(40, 167, 69, 0.15);
+    }
+    
+    /* Filter buttons */
+    .adventure-type-filter {
+      transition: all 0.2s ease;
+      font-weight: 500;
+      border-width: 2px;
+      border-radius: 30px;
+    }
+    
+    .adventure-type-filter:hover {
+      background-color: rgba(40, 167, 69, 0.08);
+    }
+    
+    .adventure-type-filter.active {
+      background-color: #28a745;
+      color: white;
+      border-color: #28a745;
+      box-shadow: 0 3px 8px rgba(40, 167, 69, 0.2);
+    }
+    
+    /* Badge styling */
+    .badge {
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      border-radius: 6px;
+    }
+    
+    /* Card body padding */
+    .card-body {
+      padding: 1.5rem;
+    }
+    
+    /* Card footer */
+    .card-footer {
+      padding: 0 1.5rem 1.5rem;
+    }
+    
+    /* Section improvements */
+    .offers-section {
+      padding: 5rem 0;
+      background-color: #f8f9fa;
+    }
+    
+    /* Improve spacing for mobile */
+    @media (max-width: 768px) {
+      .section-subtitle {
+        width: 100% !important;
+      }
+      
+      .adventure-type-filter {
+        margin: 0.25rem !important;
+      }
+      
+      .hero-section h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-success" href="index.html">
+      <img src="images/logo.png" alt="Logo" class="navbar-logo">
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+      aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav ms-auto me-auto">
+        <li class="nav-item mx-1">
+          <a class="nav-link fw-medium px-3" aria-current="page" href="index.html">Destination</a>
+        </li>
+        <li class="nav-item mx-1">
+          <a class="nav-link fw-medium px-3" href="testimonial.html">Testimonials</a>
+        </li>
+        <li class="nav-item mx-1">
+          <a class="nav-link fw-medium px-3" href="offer.html">Offers</a>
+        </li>
+        <li class="nav-item dropdown mx-1">
+          <a class="nav-link dropdown-toggle fw-medium px-3" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            More
+          </a>
+          <ul class="dropdown-menu border-0 shadow-sm">
+            <li><a class="dropdown-item py-2" href="#">About Us</a></li>
+            <li><a class="dropdown-item py-2" href="#">Adventure types</a></li>
+            <li><a class="dropdown-item py-2" href="#">Activity levels</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item py-2" href="#">Blogs</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="d-flex auth-buttons">
+          <button onclick="window.location.href='signup.html'" class="btn btn-outline-success me-2 px-3" type="submit" id="signup-btn">Sign up</button>
+          <button onclick="window.location.href='login-signup.html'" class="btn btn-success px-3" type="submit" id="login-btn">Log in</button>
+          <button onclick="gotoDashboard()" class="btn btn-primary me-2 px-3" id="dashboard-btn" style="display:none;">
+            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+          </button>
+          <button onclick="handleLogout()" class="btn btn-outline-danger px-3" id="logout-btn" style="display:none;">
+            <i class="fas fa-sign-out-alt me-2"></i>Logout
+          </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Custom CSS for enhanced navbar -->
+<style>
+  /* Navbar styling */
+  .navbar {
+    padding: 8px 0;
+    transition: all 0.3s ease;
+  }
+  
+  /* Logo sizing */
+  .navbar-logo {
+    height: 40px;
+    width: auto;
+  }
+  
+  /* Navbar scrolled state */
+  .navbar.scrolled {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    padding: 6px 0;
+  }
+  
+  /* Navigation links */
+  .nav-link {
+    color: #495057;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  
+  .nav-link:hover {
+    color: #28a745;
+  }
+  
+  /* Modified active link styling to remove bold effect */
+  .nav-link.active {
+    color: #28a745;
+    font-weight: normal;
+  }
+  
+  /* Dropdown styling */
+  .dropdown-menu {
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+  
+  .dropdown-item {
+    color: #495057;
+    transition: all 0.2s ease;
+  }
+  
+  .dropdown-item:hover {
+    background-color: rgba(40, 167, 69, 0.1);
+    color: #28a745;
+  }
+  
+  /* Auth buttons */
+  .auth-buttons .btn {
+    border-radius: 5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  
+  .auth-buttons .btn-outline-success {
+    border-width: 2px;
+  }
+  
+  .auth-buttons .btn-outline-success:hover {
+    background-color: rgba(40, 167, 69, 0.1);
+    color: #28a745;
+    border-color: #28a745;
+    box-shadow: none;
+  }
+  
+  .auth-buttons .btn-success:hover {
+    background-color: #218838;
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.2);
+  }
+  
+  /* Mobile responsiveness */
+  @media (max-width: 991.98px) {
+    .navbar-nav {
+      padding: 1rem 0;
+    }
+    
+    /* Adjust logo size for mobile */
+    .navbar-logo {
+      height: 35px;
+    }
+    
+    .auth-buttons {
+      padding-bottom: 1rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      margin-top: 0.5rem;
+      justify-content: center;
+    }
+    
+    .nav-item {
+      text-align: center;
+    }
+    
+    .nav-link.active {
+      background-color: rgba(40, 167, 69, 0.1);
+      border-radius: 5px;
+    }
+  }
+</style>
+
+<!-- JavaScript for navbar functionality -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Navbar scroll effect
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 50) {
+      document.querySelector('.navbar').classList.add('scrolled');
+    } else {
+      document.querySelector('.navbar').classList.remove('scrolled');
+    }
+  });
+  
+  // Modified to make sure only the current page link is active
+  const currentLocation = location.href;
+  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+  
+  // First, remove active class from all links
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+  });
+  
+  // Then, add active class only to the exact match
+  navLinks.forEach(link => {
+    if (!link.classList.contains('dropdown-toggle') && link.href === currentLocation) {
+      link.classList.add('active');
+    }
+  });
+  
+  // Close mobile menu when link is clicked
+  const navbarToggler = document.querySelector('.navbar-toggler');
+  const navbarCollapse = document.querySelector('.navbar-collapse');
+  
+  navLinks.forEach(link => {
+    link.addEventListener('click', function() {
+      if (window.innerWidth < 992 && navbarCollapse.classList.contains('show')) {
+        navbarToggler.click();
+      }
+    });
+  });
+});
+</script>
+
+  <!-- Hero Section -->
+  <section class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold mb-4">Special Adventure Offers</h1>
+        <p class="lead fw-normal mb-5">Discover incredible deals on thrilling experiences that will create memories to last a lifetime</p>
+        <a href="#offers" class="btn btn-success btn-lg px-4 py-2">
+          <i class="fas fa-tag me-2"></i>Explore Deals
+        </a>
+    </div>
+</section>
+ 
+  <!-- Search Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="search-box">
+            <input type="text" id="search-input" class="form-control search-input" placeholder="Search activities by name, location...">
+            <button class="search-btn">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+      
+      <!-- Offers Section -->
+<section class="offers-section py-5 bg-light">
+  <div class="container">
+    <!-- Section Header with enhanced styling -->
+    <div class="row mb-5">
+      <div class="col-12 text-center">
+        <h2 class="section-title fw-bold mb-3">Exclusive Adventure Offers</h2>
+        <p class="section-subtitle text-muted fs-5 w-75 mx-auto">Explore amazing activities and book your next adventure</p>
+        <div class="divider mx-auto my-3" style="width: 80px; height: 4px; background: linear-gradient(to right, #28a745, #20c997);"></div>
+      </div>
+    </div>
+    
+    <!-- Filter Options with improved styling -->
+    <div class="row mb-5">
+      <div class="col-12">
+        <div class="d-flex justify-content-center flex-wrap filter-container p-3 rounded" style="background-color: rgba(240, 240, 240, 0.8);">
+          <button class="btn btn-sm btn-outline-success mx-2 my-1 filter-btn active px-3 py-2" onclick="filterByCategory('ALL')">All Activities</button>
+          <button class="btn btn-sm btn-outline-success mx-2 my-1 filter-btn px-3 py-2" onclick="filterByCategory('ADVENTURE')">Adventure</button>
+          <button class="btn btn-sm btn-outline-success mx-2 my-1 filter-btn px-3 py-2" onclick="filterByCategory('WATER_SPORTS')">Water Sports</button>
+          <button class="btn btn-sm btn-outline-success mx-2 my-1 filter-btn px-3 py-2" onclick="filterByCategory('OUTDOOR')">Outdoor</button>
+          <button class="btn btn-sm btn-outline-success mx-2 my-1 filter-btn px-3 py-2" onclick="filterByCategory('EXTREME')">Extreme</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Activities Container (dynamically loaded) -->
+    <div class="row g-4" id="activities-container">
+      <!-- Activities will be loaded here by JavaScript -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm offer-card">
+          <div class="position-relative overflow-hidden">
+            <img src="images/offer-paragliding.jpg" class="card-img-top" alt="Paragliding Adventure">
+            <div class="badge bg-danger text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">20% OFF</div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Paragliding Adventure</h5>
+            <div class="d-flex align-items-center mb-3">
+              <span class="badge bg-info me-2 px-3 py-2">Daredevil</span>
+              <span class="badge bg-warning text-dark px-3 py-2">Challenging</span>
+            </div>
+            <p class="card-text">Experience the ultimate freedom of flight with panoramic views from 8,000 feet above sea level!</p>
+            <p class="text-danger fw-bold fs-5 mb-1">₹4,999 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹6,249</span></p>
+            <p class="small text-muted">Valid until March 31, 2025</p>
+          </div>
+          <div class="card-footer bg-white border-top-0 pb-3">
+            <div class="d-grid">
+              <button class="btn btn-success book-now-btn">Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Offer Card 2 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm offer-card">
+          <div class="position-relative overflow-hidden">
+            <img src="images/offer-rafting.jpg" class="card-img-top" alt="River Rafting">
+            <div class="badge bg-success text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">FAMILY DEAL</div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold">White Water Rafting</h5>
+            <div class="d-flex align-items-center mb-3">
+              <span class="badge bg-primary me-2 px-3 py-2">Family</span>
+              <span class="badge bg-success px-3 py-2">Moderate</span>
+            </div>
+            <p class="card-text">Ride the rapids with your family! Book for 4 and get a complimentary GoPro rental to capture your adventure.</p>
+            <p class="text-danger fw-bold fs-5 mb-1">₹7,999 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹9,999</span></p>
+            <p class="small text-muted">Valid until April 30, 2025</p>
+          </div>
+          <div class="card-footer bg-white border-top-0 pb-3">
+            <div class="d-grid">
+              <button class="btn btn-success book-now-btn">Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Offer Card 3 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm offer-card">
+          <div class="position-relative overflow-hidden">
+            <img src="images/offer-scuba-diving.jpg" class="card-img-top" alt="Scuba Diving">
+            <div class="badge bg-warning text-dark position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">HOT DEAL</div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Deep Sea Scuba Diving</h5>
+            <div class="d-flex align-items-center mb-3">
+              <span class="badge bg-info me-2 px-3 py-2">Water</span>
+              <span class="badge bg-danger px-3 py-2">Ultra</span>
+            </div>
+            <p class="card-text">Explore vibrant coral reefs and exotic marine life with PADI certified instructors. Includes underwater photo package!</p>
+            <p class="text-danger fw-bold fs-5 mb-1">₹8,500 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹11,000</span></p>
+            <p class="small text-muted">Limited spots available</p>
+          </div>
+          <div class="card-footer bg-white border-top-0 pb-3">
+            <div class="d-grid">
+              <button class="btn btn-success book-now-btn">Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Offer Card 4 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm offer-card">
+          <div class="position-relative overflow-hidden">
+            <img src="images/offer-hiking.jpg" class="card-img-top" alt="Hiking Tour">
+            <div class="badge bg-primary text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">BEGINNER</div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Valley Hiking Tour</h5>
+            <div class="d-flex align-items-center mb-3">
+              <span class="badge bg-secondary me-2 px-3 py-2">Hiking</span>
+              <span class="badge bg-success px-3 py-2">Easy</span>
+            </div>
+            <p class="card-text">Perfect for beginners! Guided 5km trek through scenic trails with breathtaking valley views and wildlife encounters.</p>
+            <p class="text-danger fw-bold fs-5 mb-1">₹1,499 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹1,999</span></p>
+            <p class="small text-muted">Weekend packages available</p>
+          </div>
+          <div class="card-footer bg-white border-top-0 pb-3">
+            <div class="d-grid">
+              <button class="btn btn-success book-now-btn">Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Offer Card 5 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm offer-card">
+          <div class="position-relative overflow-hidden">
+            <img src="images/offer-biking.jpg" class="card-img-top" alt="Mountain Biking">
+            <div class="badge bg-info text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">SOLO SPECIAL</div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Mountain Biking Trail</h5>
+            <div class="d-flex align-items-center mb-3">
+              <span class="badge bg-danger me-2 px-3 py-2">Solo</span>
+              <span class="badge bg-warning text-dark px-3 py-2">Challenging</span>
+            </div>
+            <p class="card-text">Solo riders get premium bike rental and a trail map of hidden scenic spots perfect for Instagram-worthy moments.</p>
+            <p class="text-danger fw-bold fs-5 mb-1">₹2,499 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹3,299</span></p>
+            <p class="small text-muted">Valid until May 15, 2025</p>
+          </div>
+          <div class="card-footer bg-white border-top-0 pb-3">
+            <div class="d-grid">
+              <button class="btn btn-success book-now-btn">Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Offer Card 6 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm offer-card">
+          <div class="position-relative overflow-hidden">
+            <img src="images/offer-bungee-jumping.jpg" class="card-img-top" alt="Bungee Jumping">
+            <div class="badge bg-dark text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">WEEKEND ONLY</div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Extreme Bungee Jumping</h5>
+            <div class="d-flex align-items-center mb-3">
+              <span class="badge bg-danger me-2 px-3 py-2">Daredevil</span>
+              <span class="badge bg-danger px-3 py-2">Ultra</span>
+            </div>
+            <p class="card-text">Take the leap from India's highest bungee platform! Includes video recording of your jump and certificate.</p>
+            <p class="text-danger fw-bold fs-5 mb-1">₹5,499 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹6,999</span></p>
+            <p class="small text-muted">Weekends only</p>
+          </div>
+          <div class="card-footer bg-white border-top-0 pb-3">
+            <div class="d-grid">
+              <button class="btn btn-success book-now-btn">Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- View All Button with improved spacing -->
+    <div class="row mt-5">
+      <div class="col-12 text-center">
+        <a href="/all-offers" class="btn btn-outline-success px-5 py-2 view-all-btn">View All Offers</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Custom CSS with improved hover effects -->
+<style>
+  /* Enhanced card styles */
+  .offer-card {
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border-radius: 12px;
+    overflow: hidden;
+    border: none;
+  }
+  
+  .offer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  }
+  
+  .offer-card .card-img-top {
+    height: 220px;
+    object-fit: cover;
+    transition: all 0.5s ease;
+  }
+  
+  .offer-card:hover .card-img-top {
+    filter: brightness(1.05);
+  }
+  
+  /* Button styles */
+  .book-now-btn {
+    padding: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-radius: 6px;
+    background-color: #28a745;
+    border-color: #28a745;
+  }
+  
+  .book-now-btn:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+    box-shadow: 0 4px 8px rgba(33, 136, 56, 0.2);
+  }
+  
+  .book-now-btn:active {
+    transform: scale(0.98);
+  }
+  
+  /* View all button */
+  .view-all-btn {
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-width: 2px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    padding: 10px 24px;
+  }
+  
+  .view-all-btn:hover {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.15);
+  }
+  
+  /* Filter buttons */
+  .adventure-type-filter {
+    transition: all 0.2s ease;
+    font-weight: 500;
+    border-width: 2px;
+    border-radius: 30px;
+  }
+  
+  .adventure-type-filter:hover {
+    background-color: rgba(40, 167, 69, 0.08);
+  }
+  
+  .adventure-type-filter.active {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745;
+    box-shadow: 0 3px 8px rgba(40, 167, 69, 0.2);
+  }
+  
+  /* Badge styling */
+  .badge {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-radius: 6px;
+  }
+  
+  /* Card body padding */
+  .card-body {
+    padding: 1.5rem;
+  }
+  
+  /* Card footer */
+  .card-footer {
+    padding: 0 1.5rem 1.5rem;
+  }
+  
+  /* Section improvements */
+  .offers-section {
+    padding: 5rem 0;
+    background-color: #f8f9fa;
+  }
+  
+  /* Improve spacing for mobile */
+  @media (max-width: 768px) {
+    .section-subtitle {
+      width: 100% !important;
+    }
+    
+    .adventure-type-filter {
+      margin: 0.25rem !important;
+    }
+  }
+</style>
+
+<!-- Filter JavaScript with enhanced functionality -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Get all filter buttons
+  const filterButtons = document.querySelectorAll('.adventure-type-filter');
+  
+  // Add click event to each button
+  filterButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      // Remove active class from all buttons
+      filterButtons.forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      // Add active class to clicked button
+      this.classList.add('active');
+      
+      // Get the filter type
+      const filterType = this.getAttribute('data-type');
+      
+      // Add smooth animation to cards when filtering
+      const cards = document.querySelectorAll('.offer-card');
+      cards.forEach(card => {
+        card.style.opacity = '0.5';
+        card.style.transform = 'scale(0.98)';
+        setTimeout(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'scale(1)';
+        }, 300);
+      });
+      
+      // In a real implementation, you would filter the offers here
+      console.log('Filter selected:', filterType);
+    });
+  });
+  
+  // Subtle highlight effect on card hover
+  const offerCards = document.querySelectorAll('.offer-card');
+  offerCards.forEach(card => {
+    card.addEventListener('mouseenter', function() {
+      this.style.borderColor = '#28a745';
+      this.style.borderWidth = '1px';
+      this.style.borderStyle = 'solid';
+    });
+    
+    card.addEventListener('mouseleave', function() {
+      this.style.borderColor = '';
+      this.style.borderWidth = '';
+      this.style.borderStyle = '';
+    });
+  });
+  
+  // Improved button hover effects
+  const bookButtons = document.querySelectorAll('.book-now-btn');
+  bookButtons.forEach(button => {
+    let originalText = button.innerHTML;
+    
+    button.addEventListener('mouseenter', function() {
+      this.innerHTML = '<i class="fas fa-check-circle"></i> Secure Your Spot';
+    });
+    
+    button.addEventListener('mouseleave', function() {
+      this.innerHTML = originalText;
+    });
+  });
+});
+</script>
+
+<!-- Footer section -->
+<footer class="container-fluid p-3 text-bg-dark">
+  <p class="float-right"><a href="#" class="text-white">Back to top</a></p>
+  <p>2025 XploreXtreme, Inc. <a href="#" class="text-white">Privacy</a> . <a href="#" class="text-white">Terms</a></p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Axios and API Integration -->
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/activities.js"></script>
+
+</body>
+</html>

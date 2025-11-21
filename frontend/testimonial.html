@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials - XploreXtreme</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="style.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff7e00;
+            --secondary-color: #007bff;
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fa;
+        }
+        
+        .adventure-badge {
+            font-size: 0.7rem;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin-right: 5px;
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .testimonial-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .testimonial-img {
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .testimonial-rating {
+            color: #ffc107;
+        }
+        
+        .avatar-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .rating {
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        
+        .section-heading {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .section-heading:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .hero-section {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://source.unsplash.com/1600x900/?adventure,mountains');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 50px;
+        }
+        
+        .btn-adventure {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-adventure:hover {
+            background-color: #e67200;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 126, 0, 0.3);
+        }
+        
+        .form-control {
+            border-radius: 30px;
+        }
+        
+        .quote-icon {
+            font-size: 30px;
+            color: rgba(255, 126, 0, 0.2);
+        }
+        
+        /* Enhanced styles for a better look after removing sections */
+        .testimonial-container {
+            padding: 20px 0 60px;
+        }
+        
+        .testimonial-grid {
+            margin-top: 40px;
+        }
+        
+        .story-form-container {
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            margin-top: 80px;
+            margin-bottom: 80px;
+        }
+        
+        .call-to-action {
+            background: linear-gradient(45deg, #ff7e00, #ff9500);
+            padding: 80px 0;
+            color: white;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+<!-- navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-success" href="index.html">
+      <img src="images/logo.png" alt="Logo" class="navbar-logo">
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+      aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav ms-auto me-auto">
+        <li class="nav-item mx-1">
+          <a class="nav-link fw-medium px-3" aria-current="page" href="index.html">Destination</a>
+        </li>
+        <li class="nav-item mx-1">
+          <a class="nav-link fw-medium px-3" href="testimonial.html">Testimonials</a>
+        </li>
+        <li class="nav-item mx-1">
+          <a class="nav-link fw-medium px-3" href="offer.html">Offers</a>
+        </li>
+        <li class="nav-item dropdown mx-1">
+          <a class="nav-link dropdown-toggle fw-medium px-3" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            More
+          </a>
+          <ul class="dropdown-menu border-0 shadow-sm">
+            <li><a class="dropdown-item py-2" href="#">About Us</a></li>
+            <li><a class="dropdown-item py-2" href="#">Adventure types</a></li>
+            <li><a class="dropdown-item py-2" href="#">Activity levels</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item py-2" href="#">Blogs</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="d-flex auth-buttons">
+                <button onclick="window.location.href='signup.html'" class="btn btn-outline-success me-2 px-3" type="submit" id="signup-btn">Sign up</button>
+                <button onclick="window.location.href='login-signup.html'" class="btn btn-success px-3" type="submit" id="login-btn">Log in</button>
+                <button onclick="gotoDashboard()" class="btn btn-primary me-2 px-3" id="dashboard-btn" style="display:none;">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </button>
+                <button onclick="handleLogout()" class="btn btn-outline-danger px-3" id="logout-btn" style="display:none;">
+                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Custom CSS for enhanced navbar -->
+<style>
+  /* Navbar styling */
+  .navbar {
+    padding: 8px 0;
+    transition: all 0.3s ease;
+  }
+  
+  /* Logo sizing */
+  .navbar-logo {
+    height: 40px;
+    width: auto;
+  }
+  
+  /* Navbar scrolled state */
+  .navbar.scrolled {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    padding: 6px 0;
+  }
+  
+  /* Navigation links */
+  .nav-link {
+    color: #495057;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  
+  .nav-link:hover {
+    color: #28a745;
+  }
+  
+  /* Modified active link styling to remove bold effect */
+  .nav-link.active {
+    color: #28a745;
+    font-weight: normal;
+  }
+  
+  /* Dropdown styling */
+  .dropdown-menu {
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+  
+  .dropdown-item {
+    color: #495057;
+    transition: all 0.2s ease;
+  }
+  
+  .dropdown-item:hover {
+    background-color: rgba(40, 167, 69, 0.1);
+    color: #28a745;
+  }
+  
+  /* Auth buttons */
+  .auth-buttons .btn {
+    border-radius: 5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  
+  .auth-buttons .btn-outline-success {
+    border-width: 2px;
+  }
+  
+  .auth-buttons .btn-outline-success:hover {
+    background-color: rgba(40, 167, 69, 0.1);
+    color: #28a745;
+    border-color: #28a745;
+    box-shadow: none;
+  }
+  
+  .auth-buttons .btn-success:hover {
+    background-color: #218838;
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.2);
+  }
+  
+  /* Mobile responsiveness */
+  @media (max-width: 991.98px) {
+    .navbar-nav {
+      padding: 1rem 0;
+    }
+    
+    /* Adjust logo size for mobile */
+    .navbar-logo {
+      height: 35px;
+    }
+    
+    .auth-buttons {
+      padding-bottom: 1rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      margin-top: 0.5rem;
+      justify-content: center;
+    }
+    
+    .nav-item {
+      text-align: center;
+    }
+    
+    .nav-link.active {
+      background-color: rgba(40, 167, 69, 0.1);
+      border-radius: 5px;
+    }
+  }
+</style>
+
+<!-- JavaScript for navbar functionality -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Navbar scroll effect
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 50) {
+      document.querySelector('.navbar').classList.add('scrolled');
+    } else {
+      document.querySelector('.navbar').classList.remove('scrolled');
+    }
+  });
+  
+  // Modified to make sure only the current page link is active
+  const currentLocation = location.href;
+  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+  
+  // First, remove active class from all links
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+  });
+  
+  // Then, add active class only to the exact match
+  navLinks.forEach(link => {
+    if (!link.classList.contains('dropdown-toggle') && link.href === currentLocation) {
+      link.classList.add('active');
+    }
+  });
+  
+  // Close mobile menu when link is clicked
+  const navbarToggler = document.querySelector('.navbar-toggler');
+  const navbarCollapse = document.querySelector('.navbar-collapse');
+  
+  navLinks.forEach(link => {
+    link.addEventListener('click', function() {
+      if (window.innerWidth < 992 && navbarCollapse.classList.contains('show')) {
+        navbarToggler.click();
+      }
+    });
+  });
+});
+</script>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">Adventure Stories</h1>
+            <p class="lead mb-5">Discover experiences from fellow adventure seekers around the world</p>
+            <div class="d-flex justify-content-center">
+                <a href="#share-story" class="btn btn-adventure btn-lg me-3">Share Your Story</a>
+                <a href="#all-testimonials" class="btn btn-outline-light btn-lg">Read Stories</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Testimonials -->
+    <section class="py-5 testimonial-container" id="all-testimonials">
+        <div class="container">
+            <h2 class="text-center section-heading fw-bold">Featured Stories</h2>
+            
+            <div class="row g-4 testimonial-grid" id="all-testimonials-container">
+                <!-- Testimonials will be dynamically loaded here by JavaScript -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <img src="images/testimonial-paragliding.jpg" class="testimonial-img w-100" alt="Paragliding Experience">
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <div>
+                                    <span class="adventure-badge">Paragliding</span>
+                                    <span class="adventure-badge bg-success">Moderate</span>
+                                </div>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <h5 class="card-title fw-bold">Soaring Above the Clouds</h5>
+                            <div class="mb-3">
+                                <span class="text-muted"><i class="fas fa-map-marker-alt me-1"></i> Interlaken, Switzerland</span>
+                            </div>
+                            <p class="quote-icon mb-0 float-start me-2"><i class="fas fa-quote-left"></i></p>
+                            <p class="card-text">The paragliding experience in Interlaken was beyond anything I could have imagined. Floating above the Swiss Alps with panoramic views of lakes and mountains was simply breathtaking!</p>
+                            <div class="d-flex align-items-center mt-4">
+                                <img src="https://randomuser.me/api/portraits/women/33.jpg" class="rounded-circle me-3" width="50" height="50" alt="User">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Sarah Johnson</h6>
+                                    <small class="text-muted">Solo Adventurer</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial Card 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <img src="images/testimonial-scuba-diving.jpg" class="testimonial-img w-100" alt="Scuba Diving Experience">
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <div>
+                                    <span class="adventure-badge">Scuba Diving</span>
+                                    <span class="adventure-badge bg-danger">Challenging</span>
+                                </div>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                            <h5 class="card-title fw-bold">Deep Blue Adventure</h5>
+                            <div class="mb-3">
+                                <span class="text-muted"><i class="fas fa-map-marker-alt me-1"></i> Great Barrier Reef, Australia</span>
+                            </div>
+                            <p class="quote-icon mb-0 float-start me-2"><i class="fas fa-quote-left"></i></p>
+                            <p class="card-text">Exploring the Great Barrier Reef was a life-changing experience. The colorful coral formations and marine life were incredible. The instructors were professional and made us feel safe!</p>
+                            <div class="d-flex align-items-center mt-4">
+                                <img src="https://randomuser.me/api/portraits/men/44.jpg" class="rounded-circle me-3" width="50" height="50" alt="User">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Michael Chen</h6>
+                                    <small class="text-muted">Family Adventurer</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial Card 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <img src="images/testimonial-hiking.jpg" class="testimonial-img w-100" alt="Hiking Experience">
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <div>
+                                    <span class="adventure-badge">Hiking</span>
+                                    <span class="adventure-badge bg-warning text-dark">Ultra</span>
+                                </div>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <h5 class="card-title fw-bold">Conqueror of the Summit</h5>
+                            <div class="mb-3">
+                                <span class="text-muted"><i class="fas fa-map-marker-alt me-1"></i> Everest Base Camp, Nepal</span>
+                            </div>
+                            <p class="quote-icon mb-0 float-start me-2"><i class="fas fa-quote-left"></i></p>
+                            <p class="card-text">The trek to Everest Base Camp pushed me to my limits but was worth every step. The majestic views, rich culture, and sense of achievement made it unforgettable.</p>
+                            <div class="d-flex align-items-center mt-4">
+                                <img src="https://randomuser.me/api/portraits/women/56.jpg" class="rounded-circle me-3" width="50" height="50" alt="User">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Emma Rodriguez</h6>
+                                    <small class="text-muted">Daredevil Adventurer</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial Card 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <img src="images/testimonial-biking.jpg" class="testimonial-img w-100" alt="Mountain Biking Experience">
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <div>
+                                    <span class="adventure-badge">Mountain Biking</span>
+                                    <span class="adventure-badge bg-info">Easy</span>
+                                </div>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                            <h5 class="card-title fw-bold">Trails and Thrills</h5>
+                            <div class="mb-3">
+                                <span class="text-muted"><i class="fas fa-map-marker-alt me-1"></i> Whistler, Canada</span>
+                            </div>
+                            <p class="quote-icon mb-0 float-start me-2"><i class="fas fa-quote-left"></i></p>
+                            <p class="card-text">The mountain biking trails in Whistler are perfect for beginners. Our family had an amazing time navigating the gentle slopes and taking in the beautiful mountain scenery.</p>
+                            <div class="d-flex align-items-center mt-4">
+                                <img src="https://randomuser.me/api/portraits/men/22.jpg" class="rounded-circle me-3" width="50" height="50" alt="User">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">James Wilson</h6>
+                                    <small class="text-muted">Family Adventurer</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial Card 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <img src="images/testimonial-rock-climbing.jpg" class="testimonial-img w-100" alt="Rock Climbing Experience">
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <div>
+                                    <span class="adventure-badge">Rock Climbing</span>
+                                    <span class="adventure-badge bg-danger">Challenging</span>
+                                </div>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <h5 class="card-title fw-bold">Vertical Challenge</h5>
+                            <div class="mb-3">
+                                <span class="text-muted"><i class="fas fa-map-marker-alt me-1"></i> Yosemite, USA</span>
+                            </div>
+                            <p class="quote-icon mb-0 float-start me-2"><i class="fas fa-quote-left"></i></p>
+                            <p class="card-text">Rock climbing in Yosemite Valley was both terrifying and exhilarating. The guides were exceptional, and the feeling of reaching the top of El Capitan was indescribable.</p>
+                            <div class="d-flex align-items-center mt-4">
+                                <img src="https://randomuser.me/api/portraits/women/67.jpg" class="rounded-circle me-3" width="50" height="50" alt="User">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Diana Patel</h6>
+                                    <small class="text-muted">Solo Adventurer</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial Card 6 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <img src="images/testimonial-river-rafting.jpg" class="testimonial-img w-100" alt="River Rafting Experience">
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <div>
+                                    <span class="adventure-badge">White Water Rafting</span>
+                                    <span class="adventure-badge bg-success">Moderate</span>
+                                </div>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                            <h5 class="card-title fw-bold">Rapids and Rushes</h5>
+                            <div class="mb-3">
+                                <span class="text-muted"><i class="fas fa-map-marker-alt me-1"></i> Rishikesh, India</span>
+                            </div>
+                            <p class="quote-icon mb-0 float-start me-2"><i class="fas fa-quote-left"></i></p>
+                            <p class="card-text">White water rafting in Rishikesh was an adrenaline-pumping adventure. The crystal clear waters of the Ganges and the thrill of navigating the rapids made our trip memorable.</p>
+                            <div class="d-flex align-items-center mt-4">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" class="rounded-circle me-3" width="50" height="50" alt="User">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Raj Sharma</h6>
+                                    <small class="text-muted">Family Adventurer</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="btn btn-adventure btn-lg">Load More Stories</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action
+    <section class="py-5">
+        <div class="container">
+            <div class="call-to-action text-center">
+                <h2 class="fw-bold mb-4">Ready for Your Next Adventure?</h2>
+                <p class="lead mb-4">Explore our wide range of thrilling adventures and create your own story</p>
+                <a href="#" class="btn btn-light btn-lg">Book an Adventure Now</a>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Share Your Story Section -->
+    <section class="py-5" id="share-story">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="story-form-container">
+                        <h2 class="text-center fw-bold mb-5">Share Your Adventure Story</h2>
+                        <form>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="name" placeholder="Your name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" placeholder="Your email">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="adventure" class="form-label">Adventure Type</label>
+                                    <select class="form-select" id="adventure">
+                                        <option selected disabled>Select adventure type</option>
+                                        <option>Paragliding</option>
+                                        <option>Scuba Diving</option>
+                                        <option>Hiking</option>
+                                        <option>Mountain Biking</option>
+                                        <option>Rock Climbing</option>
+                                        <option>White Water Rafting</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="level" class="form-label">Adventure Level</label>
+                                    <select class="form-select" id="level">
+                                        <option selected disabled>Select difficulty level</option>
+                                        <option>Easy</option>
+                                        <option>Moderate</option>
+                                        <option>Challenging</option>
+                                        <option>Ultra</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="location" class="form-label">Location</label>
+                                    <input type="text" class="form-control" id="location" placeholder="Where did you experience this adventure?">
+                                </div>
+                                <div class="col-12">
+                                    <label for="title" class="form-label">Story Title</label>
+                                    <input type="text" class="form-control" id="title" placeholder="Give your adventure story a catchy title">
+                                </div>
+                                <div class="col-12">
+                                    <label for="story" class="form-label">Your Adventure Story</label>
+                                    <textarea class="form-control" id="story" rows="5" placeholder="Tell us about your experience..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <label for="photos" class="form-label">Upload Photos</label>
+                                    <input type="file" class="form-control" id="photos" multiple>
+                                </div>
+                                <div class="col-12">
+                                    <label for="rating" class="form-label">Rate Your Experience</label>
+                                    <div class="testimonial-rating fs-3">
+                                        <i class="far fa-star" id="star1"></i>
+                                        <i class="far fa-star" id="star2"></i>
+                                        <i class="far fa-star" id="star3"></i>
+                                        <i class="far fa-star" id="star4"></i>
+                                        <i class="far fa-star" id="star5"></i>
+                                    </div>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-adventure btn-lg w-100">Submit Your Story</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer section -->
+<footer class="container-fluid p-3 text-bg-dark">
+  <p class="float-right"><a href="#" class="text-white">Back to top</a></p>
+  <p>2025 XploreXtreme, Inc. <a href="#" class="text-white">Privacy</a> . <a href="#" class="text-white">Terms</a></p>
+</footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Axios and API Integration -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/testimonials.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Rating functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const stars = document.querySelectorAll('.testimonial-rating .fa-star');
+            
+            for (let i = 1; i <= 5; i++) {
+                const star = document.getElementById('star' + i);
+                if (star) {
+                    star.addEventListener('click', function() {
+                        // Reset all stars
+                        for (let j = 1; j <= 5; j++) {
+                            const s = document.getElementById('star' + j);
+                            if (j <= i) {
+                                s.className = 'fas fa-star';
+                            } else {
+                                s.className = 'far fa-star';
+                            }
+                        }
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
