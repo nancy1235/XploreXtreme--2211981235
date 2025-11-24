@@ -25,7 +25,7 @@
     <div class="collapse navbar-collapse" id="navbarNavDropdown">
       <ul class="navbar-nav ms-auto me-auto">
         <li class="nav-item mx-1">
-          <a class="nav-link fw-medium px-3" aria-current="page" href="#">Destination</a>
+          <a class="nav-link fw-medium px-3" href="destinations.html">Destinations</a>
         </li>
         <li class="nav-item mx-1">
           <a class="nav-link fw-medium px-3" href="testimonial.html">Testimonials</a>
@@ -33,16 +33,19 @@
         <li class="nav-item mx-1">
           <a class="nav-link fw-medium px-3" href="offer.html">Offers</a>
         </li>
+        <!-- More Dropdown -->
         <li class="nav-item dropdown mx-1">
-          <a class="nav-link dropdown-toggle fw-medium px-3" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            More
-          </a>
-          <ul class="dropdown-menu border-0 shadow-sm">
-            <li><a class="dropdown-item py-2" href="#">About Us</a></li>
-            <li><a class="dropdown-item py-2" href="#">Adventure types</a></li>
-            <li><a class="dropdown-item py-2" href="#">Activity levels</a></li>
+          <a class="nav-link dropdown-toggle fw-medium px-3" href="#" id="moreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">More</a>
+          <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="moreDropdown">
+            <li><h6 class="dropdown-header">Info</h6></li>
+            <li><a class="dropdown-item py-2" href="about.html">About Us</a></li>
+            <li><a class="dropdown-item py-2" href="how-it-works.html">How It Works</a></li>
+            <li><a class="dropdown-item py-2" href="faq.html">FAQs</a></li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item py-2" href="#">Blogs</a></li>
+            <li><h6 class="dropdown-header">Community</h6></li>
+            <li><a class="dropdown-item py-2" href="testimonial.html">Testimonials</a></li>
+            <li><a class="dropdown-item py-2" href="contact.html">Contact</a></li>
+            <li><a class="dropdown-item py-2" href="policies.html">Policies</a></li>
           </ul>
         </li>
       </ul>
@@ -209,7 +212,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
   <!-- carousel -->
-  <div id="carouselExampleCaptions" class="carousel slide">
+  <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000" data-bs-pause="false" data-bs-touch="true">
     <!-- <div class="carousel-indicators">
         <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
         <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
@@ -221,7 +224,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="carousel-caption d-none d-md-block">
           <h1>DISCOVER YOUR NEXT ADVENTURE</h1>
           <h5>From thrilling expeditions to peaceful retreats, find the perfect adventure that matches your spirit</h5><br>
-          <button class="btn text-dark bg-light">Book Now</button>
+          <button class="btn text-dark bg-light hero-book-btn">Book Now</button>
         </div>
       </div>
       <div class="carousel-item">
@@ -229,15 +232,15 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="carousel-caption d-none d-md-block">
           <h1>YOUR PLATFORM FOR SAFE ADVENTURE</h1>
           <h5>Safe Adventures, Unmatched Thrills!</h5>
-          <button class="btn text-dark bg-light">Book your Adventure</button>
+          <button class="btn text-dark bg-light hero-book-btn">Book Now</button>
         </div>
       </div>
       <div class="carousel-item">
         <img src="images/activity-iceClimbing-banner.jpg" class="d-block w-100" alt="...">
         <div class="carousel-caption d-none d-md-block">
-          <h1>YOUR PLATFORM FOR SAFE ADVENTURE</h1>
-          <h5>Safe Adventures, Unmatched Thrills!</h5>
-          <button class="btn text-dark bg-light">Book your Adventure</button>
+          <h1>EMBRACE THE EXTREME</h1>
+          <h5>Push your limits with curated high-adrenaline experiences!</h5>
+          <button class="btn text-dark bg-light hero-book-btn">Book Now</button>
         </div>
       </div>
       <!-- <div class="carousel-item">
@@ -245,7 +248,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="carousel-caption d-none d-md-block">
           <h1>YOUR PLATFORM FOR SAFE ADVENTURE</h1>
           <h5>Safe Adventures, Unmatched Thrills!</h5>
-          <button class="btn text-dark bg-light">Book your Adventure</button>
+          <button class="btn text-dark bg-light hero-book-btn">Book your Adventure</button>
         </div>
       </div> -->
     </div>
@@ -268,89 +271,176 @@ document.addEventListener('DOMContentLoaded', function() {
    </div> -->
    <!-- some images -->
 
-<div class="container my-5">
-  <h1 class="text-center mb-5">Explore the Unexplored</h1>
-  <div class="d-flex justify-content-between">
-    <img src="images/portrait-card1.jpg" class="rounded" style="width: 23%; height: auto; margin: 1%;" alt="...">
-    <img src="images/portrait-card2.jpg" class="rounded" style="width: 23%; height: auto; margin: 1%;" alt="...">
-    <img src="images/portrait-card3.jpg" class="rounded" style="width: 23%; height: auto; margin: 1%;" alt="...">
-    <img src="images/portrait-card4.jpg" class="rounded" style="width: 23%; height: auto; margin: 1%;" alt="...">
+<!-- Explore Gallery Section with Enhanced Design -->
+<section class="explore-gallery-section py-5" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold mb-3" style="font-size: 2.5rem; color: #28a745; text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">
+        Explore the Unexplored
+      </h2>
+      <div class="divider mx-auto mb-3" style="width: 100px; height: 4px; background: linear-gradient(to right, #28a745, #20c997);"></div>
+      <p class="lead text-muted">Discover breathtaking destinations and unforgettable experiences</p>
+    </div>
+    
+    <div class="row g-3">
+      <div class="col-md-3">
+        <div class="gallery-item" style="height: 350px; overflow: hidden;">
+          <img src="images/portrait-card1.jpg" class="img-fluid rounded shadow-sm" alt="Adventure 1" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; cursor: pointer;">
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="gallery-item" style="height: 350px; overflow: hidden;">
+          <img src="images/portrait-card2.jpg" class="img-fluid rounded shadow-sm" alt="Adventure 2" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; cursor: pointer;">
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="gallery-item" style="height: 350px; overflow: hidden;">
+          <img src="images/portrait-card3.jpg" class="img-fluid rounded shadow-sm" alt="Adventure 3" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; cursor: pointer;">
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="gallery-item" style="height: 350px; overflow: hidden;">
+          <img src="images/portrait-card4.jpg" class="img-fluid rounded shadow-sm" alt="Adventure 4" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; cursor: pointer;">
+        </div>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
-<!-- Cards -->
-<div class="container my-5">
-  <h1 class="text-center mb-3">Choose Your Adventure Style</h1>
-  <h5 class="text-center mb-5">Find the perfect adventure that matches your travel personality and comfort level</h5>
-  <div class="row row-cols-1 row-cols-md-3 g-4">
-    <!-- Card 1 -->
-    <div class="col">
-      <div class="card custom-card p-4 text-bg-dark h-100">
-        <h5 class="card-title">Solo Adventure</h5>
-        <p class="card-text">Perfect for independent travelers seeking self-discovery.</p>
-        <ul class="mb-0">
-          <li>Flexible itineraries</li>
-          <li>Personal growth focus</li>
-        </ul>
-      </div>
+<style>
+  .gallery-item img:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3) !important;
+  }
+</style>
+
+<!-- Adventure Styles Section with Enhanced Design -->
+<section class="adventure-styles-section py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold mb-3" style="font-size: 2.5rem; color: #28a745; text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">
+        Choose Your Adventure Style
+      </h2>
+      <div class="divider mx-auto mb-3" style="width: 100px; height: 4px; background: linear-gradient(to right, #28a745, #20c997);"></div>
+      <p class="lead text-muted w-75 mx-auto">Find the perfect adventure that matches your travel personality and comfort level</p>
     </div>
-    <!-- Card 2 -->
-    <div class="col">
-      <div class="card custom-card p-4 text-bg-dark h-100">
-        <h5 class="card-title">Daredevil Adventure</h5>
-        <p class="card-text">Thrills and excitement for the bold-hearted.</p>
-        <ul class="mb-0">
-          <li>Extreme Sports</li>
-          <li>High adrenaline rush</li>
-        </ul>
+    
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <!-- Card 1 -->
+      <div class="col">
+        <div class="card adventure-style-card h-100 border-0 shadow-sm" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); transition: all 0.3s ease;">
+          <div class="card-body p-4 text-white">
+            <div class="mb-3">
+              <i class="fas fa-user-astronaut fa-3x" style="opacity: 0.9;"></i>
+            </div>
+            <h5 class="card-title fw-bold mb-3">Solo Adventure</h5>
+            <p class="card-text mb-3">Perfect for independent travelers seeking self-discovery.</p>
+            <ul class="mb-0" style="list-style: none; padding-left: 0;">
+              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Flexible itineraries</li>
+              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Personal growth focus</li>
+            </ul>
+          </div>
+        </div>
       </div>
-    </div>
-    <!-- Card 3 -->
-    <div class="col">
-      <div class="card custom-card p-4 text-bg-dark h-100">
-        <h5 class="card-title">Family Adventure</h5>
-        <p class="card-text">Create unforgettable moments with your loved ones.</p>
-        <ul class="mb-0">
-          <li>Kid-friendly activities</li>
-          <li>Safe and enjoyable</li>
-        </ul>
+      
+      <!-- Card 2 -->
+      <div class="col">
+        <div class="card adventure-style-card h-100 border-0 shadow-sm" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); transition: all 0.3s ease;">
+          <div class="card-body p-4 text-white">
+            <div class="mb-3">
+              <i class="fas fa-fire fa-3x" style="opacity: 0.9;"></i>
+            </div>
+            <h5 class="card-title fw-bold mb-3">Daredevil Adventure</h5>
+            <p class="card-text mb-3">Thrills and excitement for the bold-hearted.</p>
+            <ul class="mb-0" style="list-style: none; padding-left: 0;">
+              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Extreme Sports</li>
+              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>High adrenaline rush</li>
+            </ul>
+          </div>
+        </div>
       </div>
-    </div>
-    <!-- Card 4 -->
-    <div class="col">
-      <div class="card custom-card p-4 text-bg-dark h-100">
-        <h5 class="card-title">Comfort Adventure</h5>
-        <p class="card-text">Relax and enjoy while exploring new places.</p>
-        <ul class="mb-0">
-          <li>Luxury accommodations</li>
-          <li>Hassle-free plans</li>
-        </ul>
+      
+      <!-- Card 3 -->
+      <div class="col">
+        <div class="card adventure-style-card h-100 border-0 shadow-sm" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); transition: all 0.3s ease;">
+          <div class="card-body p-4 text-white">
+            <div class="mb-3">
+              <i class="fas fa-users fa-3x" style="opacity: 0.9;"></i>
+            </div>
+            <h5 class="card-title fw-bold mb-3">Family Adventure</h5>
+            <p class="card-text mb-3">Create unforgettable moments with your loved ones.</p>
+            <ul class="mb-0" style="list-style: none; padding-left: 0;">
+              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Kid-friendly activities</li>
+              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Safe and enjoyable</li>
+            </ul>
+          </div>
+        </div>
       </div>
-    </div>
-    <!-- Card 5 -->
-    <div class="col">
-      <div class="card custom-card p-4 text-bg-dark h-100">
-        <h5 class="card-title">Hiking Adventure</h5>
-        <p class="card-text">Explore breathtaking trails and landscapes.</p>
-        <ul class="mb-0">
-          <li>Guided or solo options</li>
-          <li>Nature-focused activities</li>
-        </ul>
+      
+      <!-- Card 4 -->
+      <div class="col">
+        <div class="card adventure-style-card h-100 border-0 shadow-sm" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); transition: all 0.3s ease;">
+          <div class="card-body p-4 text-white">
+            <div class="mb-3">
+              <i class="fas fa-spa fa-3x" style="opacity: 0.9;"></i>
+            </div>
+            <h5 class="card-title fw-bold mb-3">Comfort Adventure</h5>
+            <p class="card-text mb-3">Relax and enjoy while exploring new places.</p>
+            <ul class="mb-0" style="list-style: none; padding-left: 0;">
+              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Luxury accommodations</li>
+              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Hassle-free plans</li>
+            </ul>
+          </div>
+        </div>
       </div>
-    </div>
-    <!-- Card 6 -->
-    <div class="col">
-      <div class="card custom-card p-4 text-bg-dark h-100">
-        <h5 class="card-title">Biking Adventure</h5>
-        <p class="card-text">Feel the thrill of exploring on two wheels.</p>
-        <ul class="mb-0">
-          <li>Scenic bike routes</li>
-          <li>All skill levels welcome</li>
-        </ul>
+      
+      <!-- Card 5 -->
+      <div class="col">
+        <div class="card adventure-style-card h-100 border-0 shadow-sm" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); transition: all 0.3s ease;">
+          <div class="card-body p-4 text-white">
+            <div class="mb-3">
+              <i class="fas fa-hiking fa-3x" style="opacity: 0.9;"></i>
+            </div>
+            <h5 class="card-title fw-bold mb-3">Hiking Adventure</h5>
+            <p class="card-text mb-3">Explore breathtaking trails and landscapes.</p>
+            <ul class="mb-0" style="list-style: none; padding-left: 0;">
+              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Guided or solo options</li>
+              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Nature-focused activities</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Card 6 -->
+      <div class="col">
+        <div class="card adventure-style-card h-100 border-0 shadow-sm" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); transition: all 0.3s ease;">
+          <div class="card-body p-4 text-white">
+            <div class="mb-3">
+              <i class="fas fa-biking fa-3x" style="opacity: 0.9;"></i>
+            </div>
+            <h5 class="card-title fw-bold mb-3">Biking Adventure</h5>
+            <p class="card-text mb-3">Feel the thrill of exploring on two wheels.</p>
+            <ul class="mb-0" style="list-style: none; padding-left: 0;">
+              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Scenic bike routes</li>
+              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>All skill levels welcome</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-</div>
+</section>
+
+<style>
+  .adventure-style-card {
+    cursor: pointer;
+  }
+  
+  .adventure-style-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3) !important;
+  }
+</style>
 
 <!-- Offers Section -->
 <section class="offers-section py-5 bg-light">
@@ -358,175 +448,20 @@ document.addEventListener('DOMContentLoaded', function() {
     <!-- Section Header with enhanced styling -->
     <div class="row mb-5">
       <div class="col-12 text-center">
-        <h2 class="section-title fw-bold mb-3">Exclusive Adventure Offers</h2>
-        <p class="section-subtitle text-muted fs-5 w-75 mx-auto">Unlock amazing discounts on your next adventure</p>
-        <div class="divider mx-auto my-3" style="width: 80px; height: 4px; background: linear-gradient(to right, #28a745, #20c997);"></div>
-      </div>
-    </div>
-    
-    <!-- Filter Options with improved styling -->
-    <div class="row mb-5">
-      <div class="col-12">
-        <div class="d-flex justify-content-center flex-wrap filter-container p-3 rounded" style="background-color: rgba(240, 240, 240, 0.8);">
-          <button class="btn btn-sm btn-outline-success mx-2 my-1 adventure-type-filter active px-3 py-2" data-type="all">All Offers</button>
-          <button class="btn btn-sm btn-outline-success mx-2 my-1 adventure-type-filter px-3 py-2" data-type="family">Family Adventures</button>
-          <button class="btn btn-sm btn-outline-success mx-2 my-1 adventure-type-filter px-3 py-2" data-type="solo">Solo Trips</button>
-          <button class="btn btn-sm btn-outline-success mx-2 my-1 adventure-type-filter px-3 py-2" data-type="daredevil">Daredevil Experiences</button>
-          <button class="btn btn-sm btn-outline-success mx-2 my-1 adventure-type-filter px-3 py-2" data-type="water">Water Activities</button>
-        </div>
+        <h2 class="fw-bold mb-3" style="font-size: 2.5rem; color: #28a745; text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">Exclusive Adventure Offers</h2>
+        <div class="divider mx-auto mb-3" style="width: 100px; height: 4px; background: linear-gradient(to right, #28a745, #20c997);"></div>
+        <p class="lead text-muted w-75 mx-auto">Unlock amazing discounts on your next adventure</p>
       </div>
     </div>
     
     <!-- Offers Container with increased spacing -->
-    <div class="row g-4">
-      <!-- Offer Card 1 -->
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm offer-card">
-          <div class="position-relative overflow-hidden">
-            <img src="images/offer-paragliding.jpg" class="card-img-top" alt="Paragliding Adventure">
-            <div class="badge bg-danger text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">20% OFF</div>
-          </div>
-          <div class="card-body">
-            <h5 class="card-title fw-bold">Paragliding Adventure</h5>
-            <div class="d-flex align-items-center mb-3">
-              <span class="badge bg-info me-2 px-3 py-2">Daredevil</span>
-              <span class="badge bg-warning text-dark px-3 py-2">Challenging</span>
-            </div>
-            <p class="card-text">Experience the ultimate freedom of flight with panoramic views from 8,000 feet above sea level!</p>
-            <p class="text-danger fw-bold fs-5 mb-1">₹4,999 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹6,249</span></p>
-            <p class="small text-muted">Valid until March 31, 2025</p>
-          </div>
-          <div class="card-footer bg-white border-top-0 pb-3">
-            <div class="d-grid">
-              <button class="btn btn-success book-now-btn">Book Now</button>
-            </div>
-          </div>
+    <div class="row g-4" id="home-offers-container">
+      <!-- Offers will be loaded dynamically -->
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-success" role="status">
+          <span class="visually-hidden">Loading offers...</span>
         </div>
-      </div>
-      
-      <!-- Offer Card 2 -->
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm offer-card">
-          <div class="position-relative overflow-hidden">
-            <img src="images/offer-rafting.jpg" class="card-img-top" alt="River Rafting">
-            <div class="badge bg-success text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">FAMILY DEAL</div>
-          </div>
-          <div class="card-body">
-            <h5 class="card-title fw-bold">White Water Rafting</h5>
-            <div class="d-flex align-items-center mb-3">
-              <span class="badge bg-primary me-2 px-3 py-2">Family</span>
-              <span class="badge bg-success px-3 py-2">Moderate</span>
-            </div>
-            <p class="card-text">Ride the rapids with your family! Book for 4 and get a complimentary GoPro rental to capture your adventure.</p>
-            <p class="text-danger fw-bold fs-5 mb-1">₹7,999 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹9,999</span></p>
-            <p class="small text-muted">Valid until April 30, 2025</p>
-          </div>
-          <div class="card-footer bg-white border-top-0 pb-3">
-            <div class="d-grid">
-              <button class="btn btn-success book-now-btn">Book Now</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Offer Card 3 -->
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm offer-card">
-          <div class="position-relative overflow-hidden">
-            <img src="images/offer-scuba-diving.jpg" class="card-img-top" alt="Scuba Diving">
-            <div class="badge bg-warning text-dark position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">HOT DEAL</div>
-          </div>
-          <div class="card-body">
-            <h5 class="card-title fw-bold">Deep Sea Scuba Diving</h5>
-            <div class="d-flex align-items-center mb-3">
-              <span class="badge bg-info me-2 px-3 py-2">Water</span>
-              <span class="badge bg-danger px-3 py-2">Ultra</span>
-            </div>
-            <p class="card-text">Explore vibrant coral reefs and exotic marine life with PADI certified instructors. Includes underwater photo package!</p>
-            <p class="text-danger fw-bold fs-5 mb-1">₹8,500 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹11,000</span></p>
-            <p class="small text-muted">Limited spots available</p>
-          </div>
-          <div class="card-footer bg-white border-top-0 pb-3">
-            <div class="d-grid">
-              <button class="btn btn-success book-now-btn">Book Now</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Offer Card 4 -->
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm offer-card">
-          <div class="position-relative overflow-hidden">
-            <img src="images/offer-hiking.jpg" class="card-img-top" alt="Hiking Tour">
-            <div class="badge bg-primary text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">BEGINNER</div>
-          </div>
-          <div class="card-body">
-            <h5 class="card-title fw-bold">Valley Hiking Tour</h5>
-            <div class="d-flex align-items-center mb-3">
-              <span class="badge bg-secondary me-2 px-3 py-2">Hiking</span>
-              <span class="badge bg-success px-3 py-2">Easy</span>
-            </div>
-            <p class="card-text">Perfect for beginners! Guided 5km trek through scenic trails with breathtaking valley views and wildlife encounters.</p>
-            <p class="text-danger fw-bold fs-5 mb-1">₹1,499 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹1,999</span></p>
-            <p class="small text-muted">Weekend packages available</p>
-          </div>
-          <div class="card-footer bg-white border-top-0 pb-3">
-            <div class="d-grid">
-              <button class="btn btn-success book-now-btn">Book Now</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Offer Card 5 -->
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm offer-card">
-          <div class="position-relative overflow-hidden">
-            <img src="images/offer-biking.jpg" class="card-img-top" alt="Mountain Biking">
-            <div class="badge bg-info text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">SOLO SPECIAL</div>
-          </div>
-          <div class="card-body">
-            <h5 class="card-title fw-bold">Mountain Biking Trail</h5>
-            <div class="d-flex align-items-center mb-3">
-              <span class="badge bg-danger me-2 px-3 py-2">Solo</span>
-              <span class="badge bg-warning text-dark px-3 py-2">Challenging</span>
-            </div>
-            <p class="card-text">Solo riders get premium bike rental and a trail map of hidden scenic spots perfect for Instagram-worthy moments.</p>
-            <p class="text-danger fw-bold fs-5 mb-1">₹2,499 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹3,299</span></p>
-            <p class="small text-muted">Valid until May 15, 2025</p>
-          </div>
-          <div class="card-footer bg-white border-top-0 pb-3">
-            <div class="d-grid">
-              <button class="btn btn-success book-now-btn">Book Now</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Offer Card 6 -->
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm offer-card">
-          <div class="position-relative overflow-hidden">
-            <img src="images/offer-bungee-jumping.jpg" class="card-img-top" alt="Bungee Jumping">
-            <div class="badge bg-dark text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">WEEKEND ONLY</div>
-          </div>
-          <div class="card-body">
-            <h5 class="card-title fw-bold">Extreme Bungee Jumping</h5>
-            <div class="d-flex align-items-center mb-3">
-              <span class="badge bg-danger me-2 px-3 py-2">Daredevil</span>
-              <span class="badge bg-danger px-3 py-2">Ultra</span>
-            </div>
-            <p class="card-text">Take the leap from India's highest bungee platform! Includes video recording of your jump and certificate.</p>
-            <p class="text-danger fw-bold fs-5 mb-1">₹5,499 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹6,999</span></p>
-            <p class="small text-muted">Weekends only</p>
-          </div>
-          <div class="card-footer bg-white border-top-0 pb-3">
-            <div class="d-grid">
-              <button class="btn btn-success book-now-btn">Book Now</button>
-            </div>
-          </div>
-        </div>
+        <p class="text-muted mt-3">Loading amazing offers...</p>
       </div>
     </div>
     
@@ -659,76 +594,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- Filter JavaScript with enhanced functionality -->
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  // Get all filter buttons
-  const filterButtons = document.querySelectorAll('.adventure-type-filter');
-  
-  // Add click event to each button
-  filterButtons.forEach(button => {
-    button.addEventListener('click', function() {
-      // Remove active class from all buttons
-      filterButtons.forEach(btn => {
-        btn.classList.remove('active');
-      });
-      
-      // Add active class to clicked button
-      this.classList.add('active');
-      
-      // Get the filter type
-      const filterType = this.getAttribute('data-type');
-      
-      // Add smooth animation to cards when filtering
-      const cards = document.querySelectorAll('.offer-card');
-      cards.forEach(card => {
-        card.style.opacity = '0.5';
-        card.style.transform = 'scale(0.98)';
-        setTimeout(() => {
-          card.style.opacity = '1';
-          card.style.transform = 'scale(1)';
-        }, 300);
-      });
-      
-      // In a real implementation, you would filter the offers here
-      console.log('Filter selected:', filterType);
-    });
-  });
-  
-  // Subtle highlight effect on card hover
-  const offerCards = document.querySelectorAll('.offer-card');
-  offerCards.forEach(card => {
-    card.addEventListener('mouseenter', function() {
-      this.style.borderColor = '#28a745';
-      this.style.borderWidth = '1px';
-      this.style.borderStyle = 'solid';
-    });
-    
-    card.addEventListener('mouseleave', function() {
-      this.style.borderColor = '';
-      this.style.borderWidth = '';
-      this.style.borderStyle = '';
-    });
-  });
-  
-  // Improved button hover effects
-  const bookButtons = document.querySelectorAll('.book-now-btn');
-  bookButtons.forEach(button => {
-    let originalText = button.innerHTML;
-    
-    button.addEventListener('mouseenter', function() {
-      this.innerHTML = '<i class="fas fa-check-circle"></i> Secure Your Spot';
-    });
-    
-    button.addEventListener('mouseleave', function() {
-      this.innerHTML = originalText;
-    });
-  });
-});
 </script>
 
 <!-- Footer section -->
-<footer class="container-fluid p-3 text-bg-dark">
-  <p class="float-right"><a href="#">Back to top</a></p>
-  <p>2025 XploreXtreme, Inc. <a href="#">Privacy</a> . <a href="#">Teresa</a></p>
+<footer class="container-fluid p-3 text-bg-dark mt-5">
+  <p class="float-end"><a href="#" class="text-decoration-none text-light">Back to top</a></p>
+  <p class="mb-0">2025 XploreXtreme · <a href="policies.html" class="text-decoration-none text-light">Privacy & Terms</a></p>
 </footer>
 
 
@@ -744,6 +615,120 @@ document.addEventListener('DOMContentLoaded', function() {
   <!-- Axios and API Integration -->
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
   <script src="js/api.js"></script>
+  <script>
+    // Load offers dynamically
+    async function loadHomeOffers() {
+      try {
+        const container = document.getElementById('home-offers-container');
+        const activities = await activitiesAPI.getAll();
+        
+        if (!activities || activities.length === 0) {
+          container.innerHTML = '<div class="col-12 text-center py-5"><p class="text-muted">No offers available at the moment.</p></div>';
+          return;
+        }
+        
+        // Show only first 6 activities
+        const limitedActivities = activities.slice(0, 6);
+        
+        container.innerHTML = limitedActivities.map(activity => {
+          const metadata = activity.metadata || {};
+          const difficulty = metadata.difficulty || 'Moderate';
+          const difficultyColor = {
+            'Easy': 'success',
+            'Moderate': 'warning',
+            'Challenging': 'warning',
+            'Extreme': 'danger',
+            'Ultra': 'danger'
+          }[difficulty] || 'warning';
+          
+          const categoryBadge = {
+            'WATER_SPORTS': 'bg-info',
+            'ADVENTURE': 'bg-danger',
+            'TREKKING': 'bg-secondary',
+            'CYCLING': 'bg-primary',
+            'WINTER_SPORTS': 'bg-info'
+          }[activity.category] || 'bg-secondary';
+          
+          // Format category name
+          const categoryName = activity.category.replace(/_/g, ' ').toLowerCase()
+            .replace(/\b\w/g, l => l.toUpperCase());
+          
+          return `
+            <div class="col-md-6 col-lg-4">
+              <div class="card h-100 shadow-sm offer-card">
+                <div class="position-relative overflow-hidden">
+                  <img src="${activity.imageUrl}" class="card-img-top" alt="${activity.title}" style="height: 250px; object-fit: cover;">
+                  <div class="badge bg-success text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">
+                    ${activity.isActive ? 'AVAILABLE' : 'SOLD OUT'}
+                  </div>
+                </div>
+                <div class="card-body">
+                  <h5 class="card-title fw-bold">${activity.title}</h5>
+                  <div class="d-flex align-items-center mb-3">
+                    <span class="badge ${categoryBadge} me-2 px-3 py-2">${categoryName}</span>
+                    <span class="badge bg-${difficultyColor} text-dark px-3 py-2">${difficulty}</span>
+                  </div>
+                  <p class="card-text">${activity.description.substring(0, 120)}...</p>
+                  <p class="text-success fw-bold fs-5 mb-1">₹${activity.price.toLocaleString('en-IN')}</p>
+                  <p class="small text-muted"><i class="fas fa-clock me-1"></i>${activity.duration} | <i class="fas fa-map-marker-alt me-1"></i>${activity.location}</p>
+                </div>
+                <div class="card-footer bg-white border-top-0 pb-3">
+                  <div class="d-grid">
+                    <button class="btn btn-success book-now-btn" onclick="handleBookNow(${activity.id})">Book Now</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        
+      } catch (error) {
+        console.error('Error loading offers:', error);
+        document.getElementById('home-offers-container').innerHTML = 
+          '<div class="col-12 text-center py-5"><p class="text-danger">Failed to load offers. Please try again later.</p></div>';
+      }
+    }
+    
+    // Force carousel initialization with desired settings to avoid intermittent sticking
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load offers
+      loadHomeOffers();
+      
+      if (window.bootstrap && document.querySelector('#carouselExampleCaptions')) {
+        const heroCarousel = new bootstrap.Carousel('#carouselExampleCaptions', {
+          interval: 2000,
+          pause: false,
+          ride: 'carousel',
+          touch: true,
+          wrap: true
+        });
+      }
+    });
+  </script>
+  <script>
+    // Book Now button handler - redirects to activity booking page or login
+    function handleBookNow(activityId = null) {
+      if (!authAPI.isAuthenticated()) {
+        // Not logged in - save current page and go to login
+        // Hero buttons should redirect back to offers page after login
+        localStorage.setItem('redirectAfterLogin', 'offer.html');
+        window.location.href = 'login-signup.html';
+        return;
+      }
+      
+      // Logged in - go to specific activity booking page
+      if (activityId) {
+        window.location.href = `single-activity-page.html?id=${activityId}`;
+      } else {
+        window.location.href = 'offer.html';
+      }
+    }
+
+    // Apply to all book now buttons (for hero buttons without IDs)
+    document.querySelectorAll('.hero-book-btn').forEach(btn => {
+      btn.addEventListener('click', () => handleBookNow());
+    });
+  </script>
 </body>
 
 </html>

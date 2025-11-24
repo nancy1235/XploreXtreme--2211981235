@@ -18,6 +18,51 @@
   </style>
 </head>
 <body>
+  <!-- navbar (added unified navigation) -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-success" href="index.html">
+        <img src="images/logo.png" alt="Logo" class="navbar-logo" style="height:40px;">
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav ms-auto me-auto">
+          <li class="nav-item mx-1">
+            <a class="nav-link fw-medium px-3" href="destinations.html">Destinations</a>
+          </li>
+          <li class="nav-item mx-1">
+            <a class="nav-link fw-medium px-3" href="testimonial.html">Testimonials</a>
+          </li>
+          <li class="nav-item mx-1">
+            <a class="nav-link fw-medium px-3" href="offer.html">Offers</a>
+          </li>
+          <!-- More Dropdown -->
+          <li class="nav-item dropdown mx-1">
+            <a class="nav-link dropdown-toggle fw-medium px-3" href="#" id="moreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">More</a>
+            <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="moreDropdown">
+              <li><h6 class="dropdown-header">Info</h6></li>
+              <li><a class="dropdown-item py-2" href="about.html">About Us</a></li>
+              <li><a class="dropdown-item py-2" href="how-it-works.html">How It Works</a></li>
+              <li><a class="dropdown-item py-2" href="faq.html">FAQs</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><h6 class="dropdown-header">Community</h6></li>
+              <li><a class="dropdown-item py-2" href="testimonial.html">Testimonials</a></li>
+              <li><a class="dropdown-item py-2" href="contact.html">Contact</a></li>
+              <li><a class="dropdown-item py-2" href="policies.html">Policies</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="d-flex auth-buttons">
+          <button onclick="window.location.href='signup.html'" class="btn btn-outline-success me-2 px-3" id="signup-btn">Sign up</button>
+          <button onclick="window.location.href='login-signup.html'" class="btn btn-success px-3" id="login-btn">Log in</button>
+          <button onclick="gotoDashboard()" class="btn btn-primary me-2 px-3" id="dashboard-btn" style="display:none;"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</button>
+          <button onclick="handleLogout()" class="btn btn-outline-danger px-3" id="logout-btn" style="display:none;"><i class="fas fa-sign-out-alt me-2"></i>Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
   <div class="container d-flex justify-content-center align-items-center vh-100">
     <div class="col-md-4">
       <div id="alertContainer"></div>
@@ -25,20 +70,20 @@
         <h2 id="formTitle" class="text-center mb-4">Login</h2>
         <div id="nameContainer" class="mb-3" style="display: none;">
           <label for="authName" class="form-label">Full Name</label>
-          <input type="text" class="form-control" id="authName">
+          <input type="text" class="form-control" id="authName" minlength="2" maxlength="50" autocomplete="name" pattern="^[A-Za-z ,.'-]{2,50}$">
         </div>
         <div class="mb-3">
           <label for="authEmail" class="form-label">Email address</label>
-          <input type="email" class="form-control" id="authEmail" aria-describedby="emailHelp">
+          <input type="email" class="form-control" id="authEmail" aria-describedby="emailHelp" required autocomplete="email">
           <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
         </div>
         <div class="mb-3">
           <label for="authPassword" class="form-label">Password</label>
-          <input type="password" class="form-control" id="authPassword">
+          <input type="password" class="form-control" id="authPassword" required minlength="6" maxlength="64" autocomplete="current-password" pattern="^(?=.*[A-Za-z])(?=.*\d).{6,}$" title="Minimum 6 characters, include at least one letter and one number">
         </div>
         <div id="confirmPasswordContainer" class="mb-3" style="display: none;">
           <label for="confirmPassword" class="form-label">Confirm Password</label>
-          <input type="password" class="form-control" id="confirmPassword">
+          <input type="password" class="form-control" id="confirmPassword" minlength="6" maxlength="64" autocomplete="new-password">
         </div>
         <div class="mb-3 form-check">
           <input type="checkbox" class="form-check-input" id="authCheck">
@@ -115,6 +160,12 @@
         return;
       }
 
+      // Basic email format check (HTML5 does most)
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showAlert('Please enter a valid email address');
+        return;
+      }
+
       if (isSignup) {
         const name = document.getElementById('authName').value.trim();
         const confirmPassword = document.getElementById('confirmPassword').value;
@@ -128,6 +179,10 @@
         
         if (password.length < 6) {
           showAlert('Password must be at least 6 characters long');
+          return;
+        }
+        if (!/(?=.*[A-Za-z])(?=.*\d).{6,}/.test(password)) {
+          showAlert('Password must contain at least one letter and one number');
           return;
         }
         
@@ -185,8 +240,12 @@
               // After signup, redirect to login
               window.location.href = 'login-signup.html';
             } else {
-              // After login, redirect based on role
-              if (user.role === 'ADMIN') {
+              // After login, check for redirect URL or go to dashboard
+              const redirectUrl = localStorage.getItem('redirectAfterLogin');
+              if (redirectUrl) {
+                localStorage.removeItem('redirectAfterLogin');
+                window.location.href = redirectUrl;
+              } else if (user.role === 'ADMIN') {
                 window.location.href = 'admin-dashboard.html';
               } else {
                 window.location.href = 'user-dashboard.html';
@@ -221,5 +280,6 @@
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous">
   </script>
+  <footer class="container-fluid p-3 text-bg-dark mt-5"><p class="float-end"><a href="#" class="text-decoration-none text-light">Back to top</a></p><p class="mb-0">2025 XploreXtreme · <a href="policies.html" class="text-decoration-none text-light">Privacy & Terms</a></p></footer>
 </body>
 </html>

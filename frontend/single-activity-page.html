@@ -9,14 +9,59 @@
     <link href="single-activity-page.css" rel="stylesheet">
 </head>
 <body>
+    <!-- navbar (added unified navigation) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold text-success" href="index.html">
+          <img src="images/logo.png" alt="Logo" class="navbar-logo" style="height:40px;">
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav ms-auto me-auto">
+            <li class="nav-item mx-1">
+              <a class="nav-link fw-medium px-3" href="destinations.html">Destinations</a>
+            </li>
+            <li class="nav-item mx-1">
+              <a class="nav-link fw-medium px-3" href="testimonial.html">Testimonials</a>
+            </li>
+            <li class="nav-item mx-1">
+              <a class="nav-link fw-medium px-3" href="offer.html">Offers</a>
+            </li>
+            <!-- More Dropdown -->
+            <li class="nav-item dropdown mx-1">
+              <a class="nav-link dropdown-toggle fw-medium px-3" href="#" id="moreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">More</a>
+              <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="moreDropdown">
+                <li><h6 class="dropdown-header">Info</h6></li>
+                <li><a class="dropdown-item py-2" href="about.html">About Us</a></li>
+                <li><a class="dropdown-item py-2" href="how-it-works.html">How It Works</a></li>
+                <li><a class="dropdown-item py-2" href="faq.html">FAQs</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><h6 class="dropdown-header">Community</h6></li>
+                <li><a class="dropdown-item py-2" href="testimonial.html">Testimonials</a></li>
+                <li><a class="dropdown-item py-2" href="contact.html">Contact</a></li>
+                <li><a class="dropdown-item py-2" href="policies.html">Policies</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="d-flex auth-buttons">
+            <button onclick="window.location.href='signup.html'" class="btn btn-outline-success me-2 px-3" id="signup-btn">Sign up</button>
+            <button onclick="window.location.href='login-signup.html'" class="btn btn-success px-3" id="login-btn">Log in</button>
+            <button onclick="gotoDashboard()" class="btn btn-primary me-2 px-3" id="dashboard-btn" style="display:none;"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</button>
+            <button onclick="handleLogout()" class="btn btn-outline-danger px-3" id="logout-btn" style="display:none;"><i class="fas fa-sign-out-alt me-2"></i>Logout</button>
+          </div>
+        </div>
+      </div>
+    </nav>
     <div class="container-fluid my-4">
         <div class="row">
           <!-- Large featured image (50% width) -->
           <div class="col-md-6 mb-3 mb-md-0">
             <div class="position-relative feature-image-container">
-              <img src="/images/single-page-scuba.jpg" alt="Scuba Diving Featured Image" class="img-fluid rounded w-100 h-100 object-fit-cover">
+              <img id="activity-main-image" src="/images/single-page-scuba.jpg" alt="Activity Featured Image" class="img-fluid rounded w-100 h-100 object-fit-cover">
               <div class="position-absolute bottom-0 start-0 p-3 bg-dark bg-opacity-50 text-white rounded-bottom w-100">
-                <h3 class="mb-0">Scuba Diving Adventure</h3>
+                <h3 id="activity-banner-title" class="mb-0">Activity Title</h3>
               </div>
             </div>
           </div>
@@ -25,19 +70,8 @@
           <div class="col-md-6">
             <div class="row g-3 small-images-container">
               <!-- First row of smaller images -->
-              <div class="col-6">
-                <img src="/images/offer-scuba-diving.jpg" alt="Scuba Diving Image 1" class="img-fluid rounded w-100 h-100 object-fit-cover">
-              </div>
-              <div class="col-6">
-                <img src="/images/single-page-scuba4.jpg" alt="Scuba Diving Image 2" class="img-fluid rounded w-100 h-100 object-fit-cover">
-              </div>
-              
-              <!-- Second row of smaller images -->
-              <div class="col-6">
-                <img src="/images/single-page-scuba2.jpg" alt="Scuba Diving Image 3" class="img-fluid rounded w-100 h-100 object-fit-cover">
-              </div>
-              <div class="col-6">
-                <img src="/images/single-page-scuba3.jpg" alt="Scuba Diving Image 4" class="img-fluid rounded w-100 h-100 object-fit-cover">
+              <div id="activity-secondary-images" class="row g-3">
+                <!-- Secondary images injected dynamically -->
               </div>
             </div>
           </div>
@@ -52,8 +86,8 @@
       <div class="col-12">
         <div class="card border-0 shadow-sm">
           <div class="card-body p-4">
-            <h2 class="card-title border-bottom pb-3 mb-4 text-primary">
-              <i class="bi bi-stars me-2"></i>Scuba Diving Highlights
+            <h2 class="card-title border-bottom pb-3 mb-4 text-primary" id="activity-highlights-title">
+              <i class="bi bi-stars me-2"></i>Activity Highlights
             </h2>
             <div class="row">
               <div class="col-md-6 col-lg-4 mb-3">
@@ -134,33 +168,22 @@
         <div class="card border-0 shadow-sm">
           <div class="card-body p-4">
             <h2 class="card-title border-bottom pb-3 mb-4 text-primary">
-              <i class="bi bi-info-circle me-2"></i>Summary View
+              <i class="bi bi-info-circle me-2"></i>Summary
             </h2>
             
             <div class="row g-4">
               <div class="col-lg-7">
                 <div class="summary-text">
-                  <p class="lead">Experience the breathtaking underwater world with our premium scuba diving adventure at Coral Bay.</p>
-                  <p>Dive into crystal-clear waters teeming with exotic marine life and colorful coral formations. Our PADI-certified instructors will guide you through this magical underwater journey, ensuring both safety and maximum enjoyment.</p>
-                  <p>Whether you're a first-time diver or an experienced enthusiast, our customized programs cater to all skill levels. The adventure includes comprehensive training, top-quality equipment, and boat transportation to the best diving spots.</p>
+                  <p id="activity-description" class="lead">Activity description will load here.</p>
+                  <div id="activity-extra-description"></div>
                   
                   <div class="mt-4">
                     <div class="d-flex flex-wrap gap-3">
-                      <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary py-2 px-3 fs-6">
-                        <i class="bi bi-graph-up me-1"></i> Difficulty: Beginner to Advanced
-                      </span>
-                      <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary py-2 px-3 fs-6">
-                        <i class="bi bi-clock me-1"></i> Duration: 3-4 Hours
-                      </span>
-                      <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary py-2 px-3 fs-6">
-                        <i class="bi bi-geo-alt me-1"></i> Location: Coral Bay
-                      </span>
-                      <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary py-2 px-3 fs-6">
-                        <i class="bi bi-calendar-event me-1"></i> Available: Year-round
-                      </span>
-                      <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary py-2 px-3 fs-6">
-                        <i class="bi bi-people me-1"></i> Group Size: Max 8 People
-                      </span>
+                      <span id="badge-difficulty" class="badge rounded-pill bg-primary bg-opacity-10 text-primary py-2 px-3 fs-6"></span>
+                      <span id="badge-duration" class="badge rounded-pill bg-primary bg-opacity-10 text-primary py-2 px-3 fs-6"></span>
+                      <span id="badge-location" class="badge rounded-pill bg-primary bg-opacity-10 text-primary py-2 px-3 fs-6"></span>
+                      <span id="badge-availability" class="badge rounded-pill bg-primary bg-opacity-10 text-primary py-2 px-3 fs-6"></span>
+                      <span id="badge-groupSize" class="badge rounded-pill bg-primary bg-opacity-10 text-primary py-2 px-3 fs-6"></span>
                     </div>
                   </div>
                 </div>
@@ -170,31 +193,8 @@
                 <div class="card h-100 border-0 bg-primary bg-opacity-10">
                   <div class="card-body p-4">
                     <h4 class="border-bottom pb-3 mb-3 text-primary"><i class="bi bi-check2-circle me-2"></i>Why Choose This Adventure</h4>
-                    <ul class="list-group list-group-flush bg-transparent">
-                      <li class="list-group-item bg-transparent border-0 ps-0 py-2 d-flex">
-                        <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
-                        <span>Access to stunning, protected marine reserves</span>
-                      </li>
-                      <li class="list-group-item bg-transparent border-0 ps-0 py-2 d-flex">
-                        <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
-                        <span>Small groups for personalized attention</span>
-                      </li>
-                      <li class="list-group-item bg-transparent border-0 ps-0 py-2 d-flex">
-                        <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
-                        <span>Comprehensive safety briefing and training</span>
-                      </li>
-                      <li class="list-group-item bg-transparent border-0 ps-0 py-2 d-flex">
-                        <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
-                        <span>High-quality diving equipment provided</span>
-                      </li>
-                      <li class="list-group-item bg-transparent border-0 ps-0 py-2 d-flex">
-                        <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
-                        <span>Underwater photos included in premium package</span>
-                      </li>
-                      <li class="list-group-item bg-transparent border-0 ps-0 py-2 d-flex">
-                        <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
-                        <span>Post-dive refreshments and debriefing</span>
-                      </li>
+                    <ul id="included-list" class="list-group list-group-flush bg-transparent">
+                      <!-- Included items injected dynamically -->
                     </ul>
                     <div class="mt-3">
                       <a href="#booking-section" class="btn btn-primary w-100 py-2">Book This Adventure</a>
@@ -228,60 +228,12 @@
         <div class="card h-100 border-0 shadow-sm inclusion-card">
           <div class="card-header bg-success bg-opacity-10 border-0 py-3">
             <h3 class="text-success mb-0">
-              <i class="bi bi-check-circle-fill me-2"></i>Inclusions
+              <i class="bi bi-check-circle-fill me-2"></i>Inclusions (Provided)
             </h3>
           </div>
           <div class="card-body p-4">
-            <ul class="list-group list-group-flush inclusion-list">
-              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
-                <i class="bi bi-check2-circle text-success fs-4 me-3 mt-1"></i>
-                <div>
-                  <h5 class="mb-1">Professional Equipment</h5>
-                  <p class="mb-0 text-muted">Complete scuba gear including wetsuit, BCD, regulator, mask, fins, and tank</p>
-                </div>
-              </li>
-              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
-                <i class="bi bi-check2-circle text-success fs-4 me-3 mt-1"></i>
-                <div>
-                  <h5 class="mb-1">PADI Certified Instructors</h5>
-                  <p class="mb-0 text-muted">Expert guidance from experienced diving professionals</p>
-                </div>
-              </li>
-              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
-                <i class="bi bi-check2-circle text-success fs-4 me-3 mt-1"></i>
-                <div>
-                  <h5 class="mb-1">Boat Transportation</h5>
-                  <p class="mb-0 text-muted">Round-trip transportation to and from the diving site</p>
-                </div>
-              </li>
-              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
-                <i class="bi bi-check2-circle text-success fs-4 me-3 mt-1"></i>
-                <div>
-                  <h5 class="mb-1">Safety Briefing</h5>
-                  <p class="mb-0 text-muted">Comprehensive pre-dive instruction and safety protocols</p>
-                </div>
-              </li>
-              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
-                <i class="bi bi-check2-circle text-success fs-4 me-3 mt-1"></i>
-                <div>
-                  <h5 class="mb-1">Light Refreshments</h5>
-                  <p class="mb-0 text-muted">Water, fruit, and snacks available on the boat</p>
-                </div>
-              </li>
-              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
-                <i class="bi bi-check2-circle text-success fs-4 me-3 mt-1"></i>
-                <div>
-                  <h5 class="mb-1">Basic Photography</h5>
-                  <p class="mb-0 text-muted">Shared underwater photos of your group experience</p>
-                </div>
-              </li>
-              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
-                <i class="bi bi-check2-circle text-success fs-4 me-3 mt-1"></i>
-                <div>
-                  <h5 class="mb-1">Diving Certificate</h5>
-                  <p class="mb-0 text-muted">Digital certificate of your diving experience</p>
-                </div>
-              </li>
+            <ul id="provided-items" class="list-group list-group-flush inclusion-list">
+              <!-- Provided items injected dynamically -->
             </ul>
           </div>
         </div>
@@ -292,60 +244,12 @@
         <div class="card h-100 border-0 shadow-sm exclusion-card">
           <div class="card-header bg-danger bg-opacity-10 border-0 py-3">
             <h3 class="text-danger mb-0">
-              <i class="bi bi-x-circle-fill me-2"></i>Exclusions
+              <i class="bi bi-x-circle-fill me-2"></i>Bring / Not Included
             </h3>
           </div>
           <div class="card-body p-4">
-            <ul class="list-group list-group-flush exclusion-list">
-              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
-                <i class="bi bi-x-circle text-danger fs-4 me-3 mt-1"></i>
-                <div>
-                  <h5 class="mb-1">Hotel Transfers</h5>
-                  <p class="mb-0 text-muted">Transportation to and from your accommodation is not included</p>
-                </div>
-              </li>
-              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
-                <i class="bi bi-x-circle text-danger fs-4 me-3 mt-1"></i>
-                <div>
-                  <h5 class="mb-1">Personal Underwater Camera</h5>
-                  <p class="mb-0 text-muted">Personal cameras available for rent at additional cost</p>
-                </div>
-              </li>
-              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
-                <i class="bi bi-x-circle text-danger fs-4 me-3 mt-1"></i>
-                <div>
-                  <h5 class="mb-1">Specialty Dive Insurance</h5>
-                  <p class="mb-0 text-muted">Additional insurance coverage is recommended but not included</p>
-                </div>
-              </li>
-              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
-                <i class="bi bi-x-circle text-danger fs-4 me-3 mt-1"></i>
-                <div>
-                  <h5 class="mb-1">PADI Certification Course</h5>
-                  <p class="mb-0 text-muted">This is an experience dive, not a certification course</p>
-                </div>
-              </li>
-              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
-                <i class="bi bi-x-circle text-danger fs-4 me-3 mt-1"></i>
-                <div>
-                  <h5 class="mb-1">Meals</h5>
-                  <p class="mb-0 text-muted">Full meals are not provided, only light refreshments</p>
-                </div>
-              </li>
-              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
-                <i class="bi bi-x-circle text-danger fs-4 me-3 mt-1"></i>
-                <div>
-                  <h5 class="mb-1">Personal Expenses</h5>
-                  <p class="mb-0 text-muted">Additional services, tips, and personal items</p>
-                </div>
-              </li>
-              <li class="list-group-item d-flex align-items-start border-0 ps-0 py-3">
-                <i class="bi bi-exclamation-triangle text-warning fs-4 me-3 mt-1"></i>
-                <div class="border-start ps-3 border-warning">
-                  <h5 class="mb-1 text-warning">Important Note</h5>
-                  <p class="mb-0">Participants must be at least 10 years old and meet basic fitness requirements. Medical clearance may be required for certain conditions.</p>
-                </div>
-              </li>
+            <ul id="bring-list" class="list-group list-group-flush exclusion-list">
+              <!-- Bring items injected dynamically -->
             </ul>
           </div>
         </div>
@@ -416,33 +320,8 @@
                   <div class="overlay d-flex flex-column justify-content-end p-4 text-white">
                     <h3 class="mb-4">Book Your Scuba Adventure</h3>
                     <div class="quick-info mb-2">
-                      <div class="d-flex align-items-center mb-3">
-                        <i class="bi bi-calendar-check fs-4 me-3"></i>
-                        <div>
-                          <h5 class="mb-0">Availability</h5>
-                          <p class="mb-0">Daily, 8:00 AM & 1:00 PM</p>
-                        </div>
-                      </div>
-                      <div class="d-flex align-items-center mb-3">
-                        <i class="bi bi-people fs-4 me-3"></i>
-                        <div>
-                          <h5 class="mb-0">Group Size</h5>
-                          <p class="mb-0">2-8 participants per group</p>
-                        </div>
-                      </div>
-                      <div class="d-flex align-items-center mb-3">
-                        <i class="bi bi-clock fs-4 me-3"></i>
-                        <div>
-                          <h5 class="mb-0">Duration</h5>
-                          <p class="mb-0">3-4 hours total experience</p>
-                        </div>
-                      </div>
-                      <div class="d-flex align-items-center">
-                        <i class="bi bi-currency-dollar fs-4 me-3"></i>
-                        <div>
-                          <h5 class="mb-0">Price</h5>
-                          <p class="mb-0">From $149 per person</p>
-                        </div>
+                      <div id="quick-info" class="quick-info mb-2">
+                        <!-- Quick info items injected dynamically -->
                       </div>
                     </div>
                   </div>
@@ -620,5 +499,15 @@
     </div>
   </div>
 </section>
+<footer class="container-fluid p-3 text-bg-dark mt-5"><p class="float-end"><a href="#" class="text-decoration-none text-light">Back to top</a></p><p class="mb-0">2025 XploreXtreme · <a href="policies.html" class="text-decoration-none text-light">Privacy & Terms</a></p></footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Axios -->
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<!-- API and Booking handlers -->
+<script src="js/api.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/activity-detail.js"></script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+// Unused modal-related functions removed
 // Check if user is admin
 document.addEventListener('DOMContentLoaded', async function() {
     if (!authAPI.isAuthenticated()) {
@@ -7,18 +8,19 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     try {
         const user = await authAPI.getCurrentUser();
-        if (user.role !== 'ADMIN') {
+        const role = (user.role || '').toUpperCase();
+        if (role !== 'ADMIN') {
             uiHelpers.showError('Access denied. Admin only.');
             setTimeout(() => window.location.href = 'user-dashboard.html', 2000);
             return;
         }
+        const nameEl = document.getElementById('admin-name');
+        const emailEl = document.getElementById('admin-email');
+        if (nameEl) nameEl.textContent = user.name;
+        if (emailEl) emailEl.textContent = user.email;
 
-        document.getElementById('admin-name').textContent = user.name;
-        document.getElementById('admin-email').textContent = user.email;
-
-        // Load initial data
-        loadDashboardStats();
-        loadRecentBookings();
+        // Load initial dashboard by calling unified section loader
+        showSection('dashboard');
     } catch (error) {
         console.error('Error loading admin data:', error);
         uiHelpers.showError('Failed to load admin data');
@@ -26,7 +28,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 });
 
 // Navigation
-function showSection(section) {
+function showSection(section, evt) {
     // Hide all sections
     document.querySelectorAll('.content-section').forEach(s => s.style.display = 'none');
     
@@ -39,7 +41,9 @@ function showSection(section) {
     document.getElementById(`${section}-section`).style.display = 'block';
     
     // Add active class to clicked nav link
-    event.target.classList.add('active');
+    if (evt && evt.target) {
+        evt.target.classList.add('active');
+    }
     
     // Load section data
     switch(section) {
@@ -62,56 +66,10 @@ function showSection(section) {
     }
 }
 
-// Dashboard Stats
-async function loadDashboardStats() {
-    try {
-        const [activities, bookings, testimonials] = await Promise.all([
-            activitiesAPI.getAll(),
-            bookingsAPI.getAll(),
-            testimonialsAPI.getAll(false)
-        ]);
-
-        document.getElementById('total-activities').textContent = activities.length;
-        document.getElementById('total-bookings').textContent = bookings.length;
-        document.getElementById('pending-testimonials').textContent = 
-            testimonials.filter(t => !t.isApproved).length;
-
-        const totalRevenue = bookings
-            .filter(b => b.status !== 'CANCELLED')
-            .reduce((sum, b) => sum + Number(b.totalAmount), 0);
-        document.getElementById('total-revenue').textContent = uiHelpers.formatPrice(totalRevenue);
-    } catch (error) {
-        console.error('Error loading stats:', error);
-    }
-}
-
-// Recent Bookings
-async function loadRecentBookings() {
-    try {
-        const bookings = await bookingsAPI.getAll();
-        const recentBookings = bookings.slice(0, 5);
-        
-        const tbody = document.getElementById('recent-bookings-table');
-        tbody.innerHTML = recentBookings.map(booking => `
-            <tr>
-                <td>#${booking.id}</td>
-                <td>${booking.user?.name || 'N/A'}</td>
-                <td>${booking.activity?.title || 'N/A'}</td>
-                <td>${uiHelpers.formatDate(booking.bookingDate)}</td>
-                <td>${uiHelpers.formatPrice(booking.totalAmount)}</td>
-                <td><span class="status-badge bg-${getStatusColor(booking.status)}">${booking.status}</span></td>
-            </tr>
-        `).join('');
-    } catch (error) {
-        console.error('Error loading recent bookings:', error);
-    }
-}
-
 // Activities Management
 async function loadActivities() {
     try {
         const activities = await activitiesAPI.getAll();
-        
         const tbody = document.getElementById('activities-table');
         tbody.innerHTML = activities.map(activity => `
             <tr>
@@ -137,72 +95,9 @@ async function loadActivities() {
     }
 }
 
-function openActivityModal(activityId = null) {
-    const modal = new bootstrap.Modal(document.getElementById('activityModal'));
-    const form = document.getElementById('activity-form');
-    form.reset();
-    
-    if (activityId) {
-        document.getElementById('activityModalTitle').textContent = 'Edit Activity';
-        loadActivityData(activityId);
-    } else {
-        document.getElementById('activityModalTitle').textContent = 'Add New Activity';
-        document.getElementById('activity-id').value = '';
-    }
-    
-    modal.show();
-}
-
-async function loadActivityData(id) {
-    try {
-        const activity = await activitiesAPI.getById(id);
-        document.getElementById('activity-id').value = activity.id;
-        document.getElementById('activity-title').value = activity.title;
-        document.getElementById('activity-description').value = activity.description;
-        document.getElementById('activity-category').value = activity.category;
-        document.getElementById('activity-price').value = activity.price;
-        document.getElementById('activity-duration').value = activity.duration;
-        document.getElementById('activity-location').value = activity.location;
-        document.getElementById('activity-imageUrl').value = activity.imageUrl;
-        document.getElementById('activity-isActive').value = activity.isActive.toString();
-    } catch (error) {
-        console.error('Error loading activity:', error);
-        uiHelpers.showError('Failed to load activity data');
-    }
-}
-
-async function saveActivity() {
-    const id = document.getElementById('activity-id').value;
-    const data = {
-        title: document.getElementById('activity-title').value,
-        description: document.getElementById('activity-description').value,
-        category: document.getElementById('activity-category').value,
-        price: Number(document.getElementById('activity-price').value),
-        duration: document.getElementById('activity-duration').value,
-        location: document.getElementById('activity-location').value,
-        imageUrl: document.getElementById('activity-imageUrl').value,
-        isActive: document.getElementById('activity-isActive').value === 'true'
-    };
-
-    try {
-        if (id) {
-            await activitiesAPI.update(id, data);
-            uiHelpers.showSuccess('Activity updated successfully!');
-        } else {
-            await activitiesAPI.create(data);
-            uiHelpers.showSuccess('Activity created successfully!');
-        }
-        
-        bootstrap.Modal.getInstance(document.getElementById('activityModal')).hide();
-        loadActivities();
-    } catch (error) {
-        console.error('Error saving activity:', error);
-        uiHelpers.showError('Failed to save activity');
-    }
-}
-
 async function editActivity(id) {
-    openActivityModal(id);
+    // Redirect to full-page edit form
+    window.location.href = `create-activity.html?id=${id}`;
 }
 
 async function deleteActivity(id) {
@@ -347,4 +242,57 @@ function formatCategory(category) {
 function logout() {
     authAPI.logout();
     window.location.href = 'login-signup.html';
+}
+
+// Dashboard Stats
+async function loadDashboardStats() {
+    try {
+        const [activities, bookings, testimonials] = await Promise.all([
+            activitiesAPI.getAll(),
+            bookingsAPI.getAll(),
+            testimonialsAPI.getAll(false)
+        ]);
+
+        const totalActivitiesEl = document.getElementById('total-activities');
+        const totalBookingsEl = document.getElementById('total-bookings');
+        const pendingTestimonialsEl = document.getElementById('pending-testimonials');
+        const totalRevenueEl = document.getElementById('total-revenue');
+
+        const pendingCount = testimonials.filter(t => !t.isApproved).length;
+        const revenue = bookings.reduce((sum, b) => sum + (b.totalAmount || 0), 0);
+
+        if (totalActivitiesEl) totalActivitiesEl.textContent = activities.length;
+        if (totalBookingsEl) totalBookingsEl.textContent = bookings.length;
+        if (pendingTestimonialsEl) pendingTestimonialsEl.textContent = pendingCount;
+        if (totalRevenueEl) totalRevenueEl.textContent = '₹' + revenue.toLocaleString('en-IN');
+    } catch (error) {
+        console.error('Error loading dashboard stats:', error);
+        uiHelpers.showError('Failed to load dashboard stats');
+    }
+}
+
+async function loadRecentBookings() {
+    try {
+        const bookings = await bookingsAPI.getAll();
+        const recent = bookings.slice(0, 5); // show first 5 (could sort by date if available)
+        const tbody = document.getElementById('recent-bookings-table');
+        if (!tbody) return;
+        if (!recent.length) {
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center">No bookings yet</td></tr>';
+            return;
+        }
+        tbody.innerHTML = recent.map(b => `
+            <tr>
+                <td>#${b.id}</td>
+                <td>${b.user?.name || 'N/A'}</td>
+                <td>${b.activity?.title || 'N/A'}</td>
+                <td>${uiHelpers.formatDate(b.bookingDate)}</td>
+                <td>${uiHelpers.formatPrice(b.totalAmount || 0)}</td>
+                <td><span class="status-badge bg-${getStatusColor(b.status)}">${b.status}</span></td>
+            </tr>
+        `).join('');
+    } catch (error) {
+        console.error('Error loading recent bookings:', error);
+        uiHelpers.showError('Failed to load recent bookings');
+    }
 }

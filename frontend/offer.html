@@ -194,201 +194,51 @@
   </style>
 </head>
 <body>
-<!-- navbar -->
+<!-- navbar (updated unified navigation) -->
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
   <div class="container">
     <a class="navbar-brand fw-bold text-success" href="index.html">
       <img src="images/logo.png" alt="Logo" class="navbar-logo">
     </a>
-    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
-      aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNavDropdown">
       <ul class="navbar-nav ms-auto me-auto">
         <li class="nav-item mx-1">
-          <a class="nav-link fw-medium px-3" aria-current="page" href="index.html">Destination</a>
+          <a class="nav-link fw-medium px-3" href="destinations.html">Destinations</a>
         </li>
         <li class="nav-item mx-1">
           <a class="nav-link fw-medium px-3" href="testimonial.html">Testimonials</a>
         </li>
         <li class="nav-item mx-1">
-          <a class="nav-link fw-medium px-3" href="offer.html">Offers</a>
+          <a class="nav-link fw-medium px-3 active" href="offer.html">Offers</a>
         </li>
+        <!-- More Dropdown -->
         <li class="nav-item dropdown mx-1">
-          <a class="nav-link dropdown-toggle fw-medium px-3" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            More
-          </a>
-          <ul class="dropdown-menu border-0 shadow-sm">
-            <li><a class="dropdown-item py-2" href="#">About Us</a></li>
-            <li><a class="dropdown-item py-2" href="#">Adventure types</a></li>
-            <li><a class="dropdown-item py-2" href="#">Activity levels</a></li>
+          <a class="nav-link dropdown-toggle fw-medium px-3" href="#" id="moreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">More</a>
+          <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="moreDropdown">
+            <li><h6 class="dropdown-header">Info</h6></li>
+            <li><a class="dropdown-item py-2" href="about.html">About Us</a></li>
+            <li><a class="dropdown-item py-2" href="how-it-works.html">How It Works</a></li>
+            <li><a class="dropdown-item py-2" href="faq.html">FAQs</a></li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item py-2" href="#">Blogs</a></li>
+            <li><h6 class="dropdown-header">Community</h6></li>
+            <li><a class="dropdown-item py-2" href="testimonial.html">Testimonials</a></li>
+            <li><a class="dropdown-item py-2" href="contact.html">Contact</a></li>
+            <li><a class="dropdown-item py-2" href="policies.html">Policies</a></li>
           </ul>
         </li>
       </ul>
       <div class="d-flex auth-buttons">
-          <button onclick="window.location.href='signup.html'" class="btn btn-outline-success me-2 px-3" type="submit" id="signup-btn">Sign up</button>
-          <button onclick="window.location.href='login-signup.html'" class="btn btn-success px-3" type="submit" id="login-btn">Log in</button>
-          <button onclick="gotoDashboard()" class="btn btn-primary me-2 px-3" id="dashboard-btn" style="display:none;">
-            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
-          </button>
-          <button onclick="handleLogout()" class="btn btn-outline-danger px-3" id="logout-btn" style="display:none;">
-            <i class="fas fa-sign-out-alt me-2"></i>Logout
-          </button>
+        <button onclick="window.location.href='signup.html'" class="btn btn-outline-success me-2 px-3" id="signup-btn">Sign up</button>
+        <button onclick="window.location.href='login-signup.html'" class="btn btn-success px-3" id="login-btn">Log in</button>
+        <button onclick="gotoDashboard()" class="btn btn-primary me-2 px-3" id="dashboard-btn" style="display:none;"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</button>
+        <button onclick="handleLogout()" class="btn btn-outline-danger px-3" id="logout-btn" style="display:none;"><i class="fas fa-sign-out-alt me-2"></i>Logout</button>
       </div>
     </div>
   </div>
 </nav>
-
-<!-- Custom CSS for enhanced navbar -->
-<style>
-  /* Navbar styling */
-  .navbar {
-    padding: 8px 0;
-    transition: all 0.3s ease;
-  }
-  
-  /* Logo sizing */
-  .navbar-logo {
-    height: 40px;
-    width: auto;
-  }
-  
-  /* Navbar scrolled state */
-  .navbar.scrolled {
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    padding: 6px 0;
-  }
-  
-  /* Navigation links */
-  .nav-link {
-    color: #495057;
-    transition: all 0.3s ease;
-    position: relative;
-  }
-  
-  .nav-link:hover {
-    color: #28a745;
-  }
-  
-  /* Modified active link styling to remove bold effect */
-  .nav-link.active {
-    color: #28a745;
-    font-weight: normal;
-  }
-  
-  /* Dropdown styling */
-  .dropdown-menu {
-    border-radius: 8px;
-    margin-top: 10px;
-  }
-  
-  .dropdown-item {
-    color: #495057;
-    transition: all 0.2s ease;
-  }
-  
-  .dropdown-item:hover {
-    background-color: rgba(40, 167, 69, 0.1);
-    color: #28a745;
-  }
-  
-  /* Auth buttons */
-  .auth-buttons .btn {
-    border-radius: 5px;
-    font-weight: 500;
-    transition: all 0.3s ease;
-  }
-  
-  .auth-buttons .btn-outline-success {
-    border-width: 2px;
-  }
-  
-  .auth-buttons .btn-outline-success:hover {
-    background-color: rgba(40, 167, 69, 0.1);
-    color: #28a745;
-    border-color: #28a745;
-    box-shadow: none;
-  }
-  
-  .auth-buttons .btn-success:hover {
-    background-color: #218838;
-    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.2);
-  }
-  
-  /* Mobile responsiveness */
-  @media (max-width: 991.98px) {
-    .navbar-nav {
-      padding: 1rem 0;
-    }
-    
-    /* Adjust logo size for mobile */
-    .navbar-logo {
-      height: 35px;
-    }
-    
-    .auth-buttons {
-      padding-bottom: 1rem;
-      padding-top: 0.5rem;
-      border-top: 1px solid rgba(0,0,0,0.05);
-      margin-top: 0.5rem;
-      justify-content: center;
-    }
-    
-    .nav-item {
-      text-align: center;
-    }
-    
-    .nav-link.active {
-      background-color: rgba(40, 167, 69, 0.1);
-      border-radius: 5px;
-    }
-  }
-</style>
-
-<!-- JavaScript for navbar functionality -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  // Navbar scroll effect
-  window.addEventListener('scroll', function() {
-    if (window.scrollY > 50) {
-      document.querySelector('.navbar').classList.add('scrolled');
-    } else {
-      document.querySelector('.navbar').classList.remove('scrolled');
-    }
-  });
-  
-  // Modified to make sure only the current page link is active
-  const currentLocation = location.href;
-  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
-  
-  // First, remove active class from all links
-  navLinks.forEach(link => {
-    link.classList.remove('active');
-  });
-  
-  // Then, add active class only to the exact match
-  navLinks.forEach(link => {
-    if (!link.classList.contains('dropdown-toggle') && link.href === currentLocation) {
-      link.classList.add('active');
-    }
-  });
-  
-  // Close mobile menu when link is clicked
-  const navbarToggler = document.querySelector('.navbar-toggler');
-  const navbarCollapse = document.querySelector('.navbar-collapse');
-  
-  navLinks.forEach(link => {
-    link.addEventListener('click', function() {
-      if (window.innerWidth < 992 && navbarCollapse.classList.contains('show')) {
-        navbarToggler.click();
-      }
-    });
-  });
-});
-</script>
 
   <!-- Hero Section -->
   <section class="hero-section text-center">
@@ -444,154 +294,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     <!-- Activities Container (dynamically loaded) -->
     <div class="row g-4" id="activities-container">
-      <!-- Activities will be loaded here by JavaScript -->
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm offer-card">
-          <div class="position-relative overflow-hidden">
-            <img src="images/offer-paragliding.jpg" class="card-img-top" alt="Paragliding Adventure">
-            <div class="badge bg-danger text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">20% OFF</div>
-          </div>
-          <div class="card-body">
-            <h5 class="card-title fw-bold">Paragliding Adventure</h5>
-            <div class="d-flex align-items-center mb-3">
-              <span class="badge bg-info me-2 px-3 py-2">Daredevil</span>
-              <span class="badge bg-warning text-dark px-3 py-2">Challenging</span>
-            </div>
-            <p class="card-text">Experience the ultimate freedom of flight with panoramic views from 8,000 feet above sea level!</p>
-            <p class="text-danger fw-bold fs-5 mb-1">₹4,999 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹6,249</span></p>
-            <p class="small text-muted">Valid until March 31, 2025</p>
-          </div>
-          <div class="card-footer bg-white border-top-0 pb-3">
-            <div class="d-grid">
-              <button class="btn btn-success book-now-btn">Book Now</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Offer Card 2 -->
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm offer-card">
-          <div class="position-relative overflow-hidden">
-            <img src="images/offer-rafting.jpg" class="card-img-top" alt="River Rafting">
-            <div class="badge bg-success text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">FAMILY DEAL</div>
-          </div>
-          <div class="card-body">
-            <h5 class="card-title fw-bold">White Water Rafting</h5>
-            <div class="d-flex align-items-center mb-3">
-              <span class="badge bg-primary me-2 px-3 py-2">Family</span>
-              <span class="badge bg-success px-3 py-2">Moderate</span>
-            </div>
-            <p class="card-text">Ride the rapids with your family! Book for 4 and get a complimentary GoPro rental to capture your adventure.</p>
-            <p class="text-danger fw-bold fs-5 mb-1">₹7,999 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹9,999</span></p>
-            <p class="small text-muted">Valid until April 30, 2025</p>
-          </div>
-          <div class="card-footer bg-white border-top-0 pb-3">
-            <div class="d-grid">
-              <button class="btn btn-success book-now-btn">Book Now</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Offer Card 3 -->
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm offer-card">
-          <div class="position-relative overflow-hidden">
-            <img src="images/offer-scuba-diving.jpg" class="card-img-top" alt="Scuba Diving">
-            <div class="badge bg-warning text-dark position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">HOT DEAL</div>
-          </div>
-          <div class="card-body">
-            <h5 class="card-title fw-bold">Deep Sea Scuba Diving</h5>
-            <div class="d-flex align-items-center mb-3">
-              <span class="badge bg-info me-2 px-3 py-2">Water</span>
-              <span class="badge bg-danger px-3 py-2">Ultra</span>
-            </div>
-            <p class="card-text">Explore vibrant coral reefs and exotic marine life with PADI certified instructors. Includes underwater photo package!</p>
-            <p class="text-danger fw-bold fs-5 mb-1">₹8,500 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹11,000</span></p>
-            <p class="small text-muted">Limited spots available</p>
-          </div>
-          <div class="card-footer bg-white border-top-0 pb-3">
-            <div class="d-grid">
-              <button class="btn btn-success book-now-btn">Book Now</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Offer Card 4 -->
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm offer-card">
-          <div class="position-relative overflow-hidden">
-            <img src="images/offer-hiking.jpg" class="card-img-top" alt="Hiking Tour">
-            <div class="badge bg-primary text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">BEGINNER</div>
-          </div>
-          <div class="card-body">
-            <h5 class="card-title fw-bold">Valley Hiking Tour</h5>
-            <div class="d-flex align-items-center mb-3">
-              <span class="badge bg-secondary me-2 px-3 py-2">Hiking</span>
-              <span class="badge bg-success px-3 py-2">Easy</span>
-            </div>
-            <p class="card-text">Perfect for beginners! Guided 5km trek through scenic trails with breathtaking valley views and wildlife encounters.</p>
-            <p class="text-danger fw-bold fs-5 mb-1">₹1,499 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹1,999</span></p>
-            <p class="small text-muted">Weekend packages available</p>
-          </div>
-          <div class="card-footer bg-white border-top-0 pb-3">
-            <div class="d-grid">
-              <button class="btn btn-success book-now-btn">Book Now</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Offer Card 5 -->
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm offer-card">
-          <div class="position-relative overflow-hidden">
-            <img src="images/offer-biking.jpg" class="card-img-top" alt="Mountain Biking">
-            <div class="badge bg-info text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">SOLO SPECIAL</div>
-          </div>
-          <div class="card-body">
-            <h5 class="card-title fw-bold">Mountain Biking Trail</h5>
-            <div class="d-flex align-items-center mb-3">
-              <span class="badge bg-danger me-2 px-3 py-2">Solo</span>
-              <span class="badge bg-warning text-dark px-3 py-2">Challenging</span>
-            </div>
-            <p class="card-text">Solo riders get premium bike rental and a trail map of hidden scenic spots perfect for Instagram-worthy moments.</p>
-            <p class="text-danger fw-bold fs-5 mb-1">₹2,499 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹3,299</span></p>
-            <p class="small text-muted">Valid until May 15, 2025</p>
-          </div>
-          <div class="card-footer bg-white border-top-0 pb-3">
-            <div class="d-grid">
-              <button class="btn btn-success book-now-btn">Book Now</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Offer Card 6 -->
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm offer-card">
-          <div class="position-relative overflow-hidden">
-            <img src="images/offer-bungee-jumping.jpg" class="card-img-top" alt="Bungee Jumping">
-            <div class="badge bg-dark text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">WEEKEND ONLY</div>
-          </div>
-          <div class="card-body">
-            <h5 class="card-title fw-bold">Extreme Bungee Jumping</h5>
-            <div class="d-flex align-items-center mb-3">
-              <span class="badge bg-danger me-2 px-3 py-2">Daredevil</span>
-              <span class="badge bg-danger px-3 py-2">Ultra</span>
-            </div>
-            <p class="card-text">Take the leap from India's highest bungee platform! Includes video recording of your jump and certificate.</p>
-            <p class="text-danger fw-bold fs-5 mb-1">₹5,499 <span class="text-decoration-line-through text-muted fw-normal fs-6">₹6,999</span></p>
-            <p class="small text-muted">Weekends only</p>
-          </div>
-          <div class="card-footer bg-white border-top-0 pb-3">
-            <div class="d-grid">
-              <button class="btn btn-success book-now-btn">Book Now</button>
-            </div>
-          </div>
-        </div>
+      <div class="col-12 text-center text-muted">
+        <div class="spinner-border text-success" role="status"><span class="visually-hidden">Loading...</span></div>
+        <p class="mt-3">Loading offers...</p>
       </div>
     </div>
     
@@ -791,9 +496,9 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <!-- Footer section -->
-<footer class="container-fluid p-3 text-bg-dark">
-  <p class="float-right"><a href="#" class="text-white">Back to top</a></p>
-  <p>2025 XploreXtreme, Inc. <a href="#" class="text-white">Privacy</a> . <a href="#" class="text-white">Terms</a></p>
+<footer class="container-fluid p-3 text-bg-dark mt-5">
+  <p class="float-end"><a href="#" class="text-decoration-none text-light">Back to top</a></p>
+  <p class="mb-0">2025 XploreXtreme · <a href="policies.html" class="text-decoration-none text-light">Privacy & Terms</a></p>
 </footer>
 
 <!-- Bootstrap JS -->
@@ -802,7 +507,30 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- Axios and API Integration -->
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 <script src="js/api.js"></script>
-<script src="js/activities.js"></script>
+<script src="js/offers.js"></script>
+<script>
+  // Book Now button handler for offer cards
+  function handleBookNow(activityId = null) {
+    if (!authAPI.isAuthenticated()) {
+      // Not logged in - save redirect and go to login
+      localStorage.setItem('redirectAfterLogin', activityId ? `single-activity-page.html?id=${activityId}` : 'offer.html');
+      window.location.href = 'login-signup.html';
+      return;
+    }
+    
+    // Logged in - go to activity page
+    if (activityId) {
+      window.location.href = `single-activity-page.html?id=${activityId}`;
+    } else {
+      alert('Please select an activity to book');
+    }
+  }
+
+  // Apply to static book now buttons (will be replaced by dynamic loading)
+  document.querySelectorAll('.book-now-btn').forEach(btn => {
+    btn.addEventListener('click', () => handleBookNow());
+  });
+</script>
 
 </body>
 </html>
