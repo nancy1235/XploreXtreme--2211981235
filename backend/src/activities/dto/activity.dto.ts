@@ -5,7 +5,6 @@ import {
   IsEnum,
   IsBoolean,
   IsOptional,
-  IsUrl,
 } from 'class-validator';
 import { ActivityCategory } from '@prisma/client';
 
@@ -42,7 +41,7 @@ export class CreateActivityDto {
   location!: string;
 
   @ApiProperty({ example: 'https://example.com/paragliding.jpg' })
-  @IsUrl()
+  @IsString()
   @IsNotEmpty()
   imageUrl!: string;
 
@@ -83,7 +82,7 @@ export class UpdateActivityDto {
   location?: string;
 
   @ApiProperty({ required: false })
-  @IsUrl()
+  @IsString()
   @IsOptional()
   imageUrl?: string;
 

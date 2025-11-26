@@ -325,107 +325,13 @@ document.addEventListener('DOMContentLoaded', function() {
       <p class="lead text-muted w-75 mx-auto">Find the perfect adventure that matches your travel personality and comfort level</p>
     </div>
     
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-      <!-- Card 1 -->
-      <div class="col">
-        <div class="card adventure-style-card h-100 border-0 shadow-sm" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); transition: all 0.3s ease;">
-          <div class="card-body p-4 text-white">
-            <div class="mb-3">
-              <i class="fas fa-user-astronaut fa-3x" style="opacity: 0.9;"></i>
-            </div>
-            <h5 class="card-title fw-bold mb-3">Solo Adventure</h5>
-            <p class="card-text mb-3">Perfect for independent travelers seeking self-discovery.</p>
-            <ul class="mb-0" style="list-style: none; padding-left: 0;">
-              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Flexible itineraries</li>
-              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Personal growth focus</li>
-            </ul>
-          </div>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="adventure-styles-container">
+      <!-- Adventure styles will be loaded dynamically -->
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-success" role="status">
+          <span class="visually-hidden">Loading adventure styles...</span>
         </div>
-      </div>
-      
-      <!-- Card 2 -->
-      <div class="col">
-        <div class="card adventure-style-card h-100 border-0 shadow-sm" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); transition: all 0.3s ease;">
-          <div class="card-body p-4 text-white">
-            <div class="mb-3">
-              <i class="fas fa-fire fa-3x" style="opacity: 0.9;"></i>
-            </div>
-            <h5 class="card-title fw-bold mb-3">Daredevil Adventure</h5>
-            <p class="card-text mb-3">Thrills and excitement for the bold-hearted.</p>
-            <ul class="mb-0" style="list-style: none; padding-left: 0;">
-              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Extreme Sports</li>
-              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>High adrenaline rush</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Card 3 -->
-      <div class="col">
-        <div class="card adventure-style-card h-100 border-0 shadow-sm" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); transition: all 0.3s ease;">
-          <div class="card-body p-4 text-white">
-            <div class="mb-3">
-              <i class="fas fa-users fa-3x" style="opacity: 0.9;"></i>
-            </div>
-            <h5 class="card-title fw-bold mb-3">Family Adventure</h5>
-            <p class="card-text mb-3">Create unforgettable moments with your loved ones.</p>
-            <ul class="mb-0" style="list-style: none; padding-left: 0;">
-              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Kid-friendly activities</li>
-              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Safe and enjoyable</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Card 4 -->
-      <div class="col">
-        <div class="card adventure-style-card h-100 border-0 shadow-sm" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); transition: all 0.3s ease;">
-          <div class="card-body p-4 text-white">
-            <div class="mb-3">
-              <i class="fas fa-spa fa-3x" style="opacity: 0.9;"></i>
-            </div>
-            <h5 class="card-title fw-bold mb-3">Comfort Adventure</h5>
-            <p class="card-text mb-3">Relax and enjoy while exploring new places.</p>
-            <ul class="mb-0" style="list-style: none; padding-left: 0;">
-              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Luxury accommodations</li>
-              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Hassle-free plans</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Card 5 -->
-      <div class="col">
-        <div class="card adventure-style-card h-100 border-0 shadow-sm" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); transition: all 0.3s ease;">
-          <div class="card-body p-4 text-white">
-            <div class="mb-3">
-              <i class="fas fa-hiking fa-3x" style="opacity: 0.9;"></i>
-            </div>
-            <h5 class="card-title fw-bold mb-3">Hiking Adventure</h5>
-            <p class="card-text mb-3">Explore breathtaking trails and landscapes.</p>
-            <ul class="mb-0" style="list-style: none; padding-left: 0;">
-              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Guided or solo options</li>
-              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Nature-focused activities</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Card 6 -->
-      <div class="col">
-        <div class="card adventure-style-card h-100 border-0 shadow-sm" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); transition: all 0.3s ease;">
-          <div class="card-body p-4 text-white">
-            <div class="mb-3">
-              <i class="fas fa-biking fa-3x" style="opacity: 0.9;"></i>
-            </div>
-            <h5 class="card-title fw-bold mb-3">Biking Adventure</h5>
-            <p class="card-text mb-3">Feel the thrill of exploring on two wheels.</p>
-            <ul class="mb-0" style="list-style: none; padding-left: 0;">
-              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>Scenic bike routes</li>
-              <li class="mb-2"><i class="fas fa-check-circle me-2"></i>All skill levels welcome</li>
-            </ul>
-          </div>
-        </div>
+        <p class="text-muted mt-3">Loading adventure styles...</p>
       </div>
     </div>
   </div>
@@ -689,10 +595,54 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     }
     
+    // Load adventure styles dynamically
+    async function loadAdventureStyles() {
+      try {
+        const container = document.getElementById('adventure-styles-container');
+        const styles = await adventureStylesAPI.getAll(true);
+        
+        if (!styles || styles.length === 0) {
+          container.innerHTML = '<div class="col-12 text-center py-5"><p class="text-muted">No adventure styles available at the moment.</p></div>';
+          return;
+        }
+        
+        container.innerHTML = styles.map(style => {
+          // Parse features array
+          const features = Array.isArray(style.features) ? style.features : JSON.parse(style.features || '[]');
+          
+          return `
+            <div class="col">
+              <div class="card adventure-style-card h-100 border-0 shadow-sm" style="background: ${style.gradient}; transition: all 0.3s ease;">
+                <div class="card-body p-4 text-white">
+                  <div class="mb-3">
+                    <i class="${style.icon} fa-3x" style="opacity: 0.9;"></i>
+                  </div>
+                  <h5 class="card-title fw-bold mb-3">${style.title}</h5>
+                  <p class="card-text mb-3">${style.description}</p>
+                  <ul class="mb-0" style="list-style: none; padding-left: 0;">
+                    ${features.map(feature => `
+                      <li class="mb-2"><i class="fas fa-check-circle me-2"></i>${feature}</li>
+                    `).join('')}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (error) {
+        console.error('Error loading adventure styles:', error);
+        const container = document.getElementById('adventure-styles-container');
+        container.innerHTML = '<div class="col-12 text-center py-5"><p class="text-danger">Error loading adventure styles. Please try again later.</p></div>';
+      }
+    }
+    
     // Force carousel initialization with desired settings to avoid intermittent sticking
     document.addEventListener('DOMContentLoaded', function() {
       // Load offers
       loadHomeOffers();
+      
+      // Load adventure styles
+      loadAdventureStyles();
       
       if (window.bootstrap && document.querySelector('#carouselExampleCaptions')) {
         const heroCarousel = new bootstrap.Carousel('#carouselExampleCaptions', {

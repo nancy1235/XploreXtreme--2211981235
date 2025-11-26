@@ -70,6 +70,12 @@
                     <a class="nav-link" href="#" onclick="showSection('activities', event)">
                         <i class="fas fa-hiking me-2"></i>Activities
                     </a>
+                    <a class="nav-link" href="#" onclick="showSection('adventure-styles', event)">
+                        <i class="fas fa-compass me-2"></i>Adventure Styles
+                    </a>
+                    <a class="nav-link" href="#" onclick="showSection('destinations', event)">
+                        <i class="fas fa-map-marked-alt me-2"></i>Destinations
+                    </a>
                     <a class="nav-link" href="#" onclick="showSection('bookings', event)">
                         <i class="fas fa-calendar-check me-2"></i>Bookings
                     </a>
@@ -206,6 +212,82 @@
                     </div>
                 </div>
 
+                <!-- Adventure Styles Section -->
+                <div id="adventure-styles-section" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="mb-0">Adventure Styles</h2>
+                        <button class="btn btn-success" onclick="openAddStyleModal()">
+                            <i class="fas fa-plus me-2"></i>Add New Style
+                        </button>
+                    </div>
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Order</th>
+                                            <th>Title</th>
+                                            <th>Icon</th>
+                                            <th>Description</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adventure-styles-table">
+                                        <tr>
+                                            <td colspan="6" class="text-center">Loading...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destinations Section -->
+                <div id="destinations-section" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="mb-0">Destination Categories</h2>
+                        <button class="btn btn-success" onclick="openAddDestinationModal()">
+                            <i class="fas fa-plus me-2"></i>Add New Category
+                        </button>
+                    </div>
+                    
+                    <!-- Filter by Type -->
+                    <div class="btn-group mb-4" role="group">
+                        <button type="button" class="btn btn-outline-primary active" onclick="filterDestinations('ALL')">All</button>
+                        <button type="button" class="btn btn-outline-primary" onclick="filterDestinations('ENVIRONMENT')">Environment</button>
+                        <button type="button" class="btn btn-outline-primary" onclick="filterDestinations('DIFFICULTY')">Difficulty</button>
+                        <button type="button" class="btn btn-outline-primary" onclick="filterDestinations('SEASONAL')">Seasonal</button>
+                        <button type="button" class="btn btn-outline-primary" onclick="filterDestinations('POPULAR')">Popular</button>
+                    </div>
+                    
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Type</th>
+                                            <th>Order</th>
+                                            <th>Title</th>
+                                            <th>Description</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="destinations-table">
+                                        <tr>
+                                            <td colspan="6" class="text-center">Loading...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Bookings Section -->
                 <div id="bookings-section" class="content-section" style="display: none;">
                     <h2 class="mb-4">Manage Bookings</h2>
@@ -291,6 +373,128 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Destination Category Modal -->
+    <div class="modal fade" id="destinationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="destinationModalTitle">Add Destination Category</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="destinationForm">
+                        <input type="hidden" id="destination-id">
+                        <div class="mb-3">
+                            <label class="form-label">Type *</label>
+                            <select class="form-select" id="destination-type" required>
+                                <option value="ENVIRONMENT">Environment</option>
+                                <option value="DIFFICULTY">Difficulty</option>
+                                <option value="SEASONAL">Seasonal</option>
+                                <option value="POPULAR">Popular</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <label class="form-label">Title *</label>
+                                <input type="text" class="form-control" id="destination-title" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Order *</label>
+                                <input type="number" class="form-control" id="destination-order" min="1" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description *</label>
+                            <textarea class="form-control" id="destination-description" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" id="destination-status">
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success" onclick="saveDestination()">Save Category</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Adventure Style Modal -->
+    <div class="modal fade" id="styleModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="styleModalTitle">Add Adventure Style</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="styleForm">
+                        <input type="hidden" id="style-id">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Title *</label>
+                                <input type="text" class="form-control" id="style-title" required>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">Order *</label>
+                                <input type="number" class="form-control" id="style-order" min="1" required>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">Status</label>
+                                <select class="form-select" id="style-status">
+                                    <option value="true">Active</option>
+                                    <option value="false">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description *</label>
+                            <textarea class="form-control" id="style-description" rows="2" required></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Icon (Font Awesome class) *</label>
+                                <input type="text" class="form-control" id="style-icon" placeholder="fas fa-hiking" required>
+                                <small class="text-muted">Example: fas fa-user-astronaut, fas fa-fire, fas fa-users</small>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Gradient CSS *</label>
+                                <input type="text" class="form-control" id="style-gradient" placeholder="linear-gradient(135deg, #667eea 0%, #764ba2 100%)" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Features (one per line) *</label>
+                            <textarea class="form-control" id="style-features" rows="3" required></textarea>
+                            <small class="text-muted">Enter each feature on a new line</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Preview</label>
+                            <div id="style-preview" class="card border-0 shadow-sm" style="max-width: 350px;">
+                                <div class="card-body p-4 text-white">
+                                    <div class="mb-3">
+                                        <i id="preview-icon" class="fas fa-question fa-3x" style="opacity: 0.9;"></i>
+                                    </div>
+                                    <h5 id="preview-title" class="card-title fw-bold mb-3">Style Title</h5>
+                                    <p id="preview-description" class="card-text mb-3">Description will appear here</p>
+                                    <ul id="preview-features" class="mb-0" style="list-style: none; padding-left: 0;"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success" onclick="saveStyle()">Save Style</button>
                 </div>
             </div>
         </div>

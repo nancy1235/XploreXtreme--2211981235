@@ -54,6 +54,12 @@ function showSection(section, evt) {
         case 'activities':
             loadActivities();
             break;
+        case 'adventure-styles':
+            loadAdventureStyles();
+            break;
+        case 'destinations':
+            loadDestinations();
+            break;
         case 'bookings':
             loadAllBookings();
             break;
@@ -259,12 +265,12 @@ async function loadDashboardStats() {
         const totalRevenueEl = document.getElementById('total-revenue');
 
         const pendingCount = testimonials.filter(t => !t.isApproved).length;
-        const revenue = bookings.reduce((sum, b) => sum + (b.totalAmount || 0), 0);
+        const revenue = bookings.reduce((sum, b) => sum + parseFloat(b.totalAmount || 0), 0);
 
         if (totalActivitiesEl) totalActivitiesEl.textContent = activities.length;
         if (totalBookingsEl) totalBookingsEl.textContent = bookings.length;
         if (pendingTestimonialsEl) pendingTestimonialsEl.textContent = pendingCount;
-        if (totalRevenueEl) totalRevenueEl.textContent = '₹' + revenue.toLocaleString('en-IN');
+        if (totalRevenueEl) totalRevenueEl.textContent = '₹' + revenue.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     } catch (error) {
         console.error('Error loading dashboard stats:', error);
         uiHelpers.showError('Failed to load dashboard stats');
@@ -296,3 +302,296 @@ async function loadRecentBookings() {
         uiHelpers.showError('Failed to load recent bookings');
     }
 }
+
+// Adventure Styles Management
+async function loadAdventureStyles() {
+    try {
+        const styles = await adventureStylesAPI.getAll(null); // Get all including inactive
+        const tbody = document.getElementById('adventure-styles-table');
+        
+        if (!styles.length) {
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center">No adventure styles found</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = styles.map(style => `
+            <tr>
+                <td>${style.order}</td>
+                <td><strong>${style.title}</strong></td>
+                <td><i class="${style.icon} fa-2x"></i></td>
+                <td>${style.description.substring(0, 60)}...</td>
+                <td><span class="badge bg-${style.isActive ? 'success' : 'secondary'}">${style.isActive ? 'Active' : 'Inactive'}</span></td>
+                <td class="table-actions">
+                    <button class="btn btn-sm btn-primary" onclick="editAdventureStyle(${style.id})">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteAdventureStyle(${style.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    } catch (error) {
+        console.error('Error loading adventure styles:', error);
+        uiHelpers.showError('Failed to load adventure styles');
+    }
+}
+
+let editingStyleId = null;
+
+function openAddStyleModal() {
+    editingStyleId = null;
+    document.getElementById('styleModalTitle').textContent = 'Add Adventure Style';
+    document.getElementById('styleForm').reset();
+    document.getElementById('style-id').value = '';
+    document.getElementById('style-status').value = 'true';
+    updateStylePreview();
+    new bootstrap.Modal(document.getElementById('styleModal')).show();
+}
+
+async function editAdventureStyle(id) {
+    try {
+        const style = await adventureStylesAPI.getById(id);
+        editingStyleId = id;
+        
+        document.getElementById('styleModalTitle').textContent = 'Edit Adventure Style';
+        document.getElementById('style-id').value = style.id;
+        document.getElementById('style-title').value = style.title;
+        document.getElementById('style-description').value = style.description;
+        document.getElementById('style-icon').value = style.icon;
+        document.getElementById('style-gradient').value = style.gradient;
+        document.getElementById('style-order').value = style.order;
+        document.getElementById('style-status').value = style.isActive.toString();
+        
+        // Features are stored as JSON array
+        const features = Array.isArray(style.features) ? style.features.join('\\n') : '';
+        document.getElementById('style-features').value = features;
+        
+        updateStylePreview();
+        new bootstrap.Modal(document.getElementById('styleModal')).show();
+    } catch (error) {
+        console.error('Error loading style:', error);
+        uiHelpers.showError('Failed to load adventure style');
+    }
+}
+
+async function deleteAdventureStyle(id) {
+    if (!confirm('Are you sure you want to delete this adventure style?')) return;
+    
+    try {
+        await adventureStylesAPI.delete(id);
+        uiHelpers.showSuccess('Adventure style deleted successfully!');
+        loadAdventureStyles();
+    } catch (error) {
+        console.error('Error deleting style:', error);
+        uiHelpers.showError('Failed to delete adventure style');
+    }
+}
+
+async function saveStyle() {
+    const form = document.getElementById('styleForm');
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+    
+    const featuresText = document.getElementById('style-features').value;
+    const features = featuresText.split('\\n').map(f => f.trim()).filter(f => f.length > 0);
+    
+    const styleData = {
+        title: document.getElementById('style-title').value.trim(),
+        description: document.getElementById('style-description').value.trim(),
+        icon: document.getElementById('style-icon').value.trim(),
+        gradient: document.getElementById('style-gradient').value.trim(),
+        features: features,
+        order: parseInt(document.getElementById('style-order').value),
+        isActive: document.getElementById('style-status').value === 'true'
+    };
+    
+    try {
+        if (editingStyleId) {
+            await adventureStylesAPI.update(editingStyleId, styleData);
+            uiHelpers.showSuccess('Adventure style updated successfully!');
+        } else {
+            await adventureStylesAPI.create(styleData);
+            uiHelpers.showSuccess('Adventure style created successfully!');
+        }
+        
+        bootstrap.Modal.getInstance(document.getElementById('styleModal')).hide();
+        loadAdventureStyles();
+    } catch (error) {
+        console.error('Error saving style:', error);
+        uiHelpers.showError('Failed to save adventure style');
+    }
+}
+
+function updateStylePreview() {
+    const title = document.getElementById('style-title').value || 'Style Title';
+    const description = document.getElementById('style-description').value || 'Description will appear here';
+    const icon = document.getElementById('style-icon').value || 'fas fa-question';
+    const gradient = document.getElementById('style-gradient').value || 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+    const featuresText = document.getElementById('style-features').value;
+    const features = featuresText.split('\\n').map(f => f.trim()).filter(f => f.length > 0);
+    
+    document.getElementById('preview-title').textContent = title;
+    document.getElementById('preview-description').textContent = description;
+    document.getElementById('preview-icon').className = icon + ' fa-3x';
+    document.getElementById('style-preview').querySelector('.card-body').style.background = gradient;
+    
+    const featuresList = document.getElementById('preview-features');
+    if (features.length > 0) {
+        featuresList.innerHTML = features.map(f => `<li><i class="fas fa-check me-2"></i>${f}</li>`).join('');
+    } else {
+        featuresList.innerHTML = '<li class="text-muted"><i>No features added yet</i></li>';
+    }
+}
+
+// Add event listeners for live preview
+document.addEventListener('DOMContentLoaded', function() {
+    const previewFields = ['style-title', 'style-description', 'style-icon', 'style-gradient', 'style-features'];
+    previewFields.forEach(fieldId => {
+        const field = document.getElementById(fieldId);
+        if (field) {
+            field.addEventListener('input', updateStylePreview);
+        }
+    });
+});
+
+
+// Destination Categories Management
+let currentDestinationFilter = 'ALL';
+
+async function loadDestinations(filterType = null) {
+    const type = filterType || currentDestinationFilter;
+    try {
+        const destinations = await destinationCategoriesAPI.getAll(
+            type === 'ALL' ? null : type,
+            null // Get all including inactive
+        );
+        const tbody = document.getElementById('destinations-table');
+        
+        if (!destinations.length) {
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center">No destination categories found</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = destinations.map(dest => `
+            <tr>
+                <td><span class="badge bg-info">${formatDestinationType(dest.type)}</span></td>
+                <td>${dest.order}</td>
+                <td><strong>${dest.title}</strong></td>
+                <td>${dest.description}</td>
+                <td><span class="badge bg-${dest.isActive ? 'success' : 'secondary'}">${dest.isActive ? 'Active' : 'Inactive'}</span></td>
+                <td class="table-actions">
+                    <button class="btn btn-sm btn-primary" onclick="editDestination(${dest.id})">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteDestination(${dest.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    } catch (error) {
+        console.error('Error loading destinations:', error);
+        uiHelpers.showError('Failed to load destination categories');
+    }
+}
+
+function filterDestinations(type) {
+    currentDestinationFilter = type;
+    // Update button states
+    document.querySelectorAll('#destinations-section .btn-group button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    loadDestinations(type);
+}
+
+let editingDestinationId = null;
+
+function openAddDestinationModal() {
+    editingDestinationId = null;
+    document.getElementById('destinationModalTitle').textContent = 'Add Destination Category';
+    document.getElementById('destinationForm').reset();
+    document.getElementById('destination-id').value = '';
+    document.getElementById('destination-status').value = 'true';
+    new bootstrap.Modal(document.getElementById('destinationModal')).show();
+}
+
+async function editDestination(id) {
+    try {
+        const dest = await destinationCategoriesAPI.getById(id);
+        editingDestinationId = id;
+        
+        document.getElementById('destinationModalTitle').textContent = 'Edit Destination Category';
+        document.getElementById('destination-id').value = dest.id;
+        document.getElementById('destination-type').value = dest.type;
+        document.getElementById('destination-title').value = dest.title;
+        document.getElementById('destination-description').value = dest.description;
+        document.getElementById('destination-order').value = dest.order;
+        document.getElementById('destination-status').value = dest.isActive.toString();
+        
+        new bootstrap.Modal(document.getElementById('destinationModal')).show();
+    } catch (error) {
+        console.error('Error loading destination:', error);
+        uiHelpers.showError('Failed to load destination category');
+    }
+}
+
+async function deleteDestination(id) {
+    if (!confirm('Are you sure you want to delete this destination category?')) return;
+    
+    try {
+        await destinationCategoriesAPI.delete(id);
+        uiHelpers.showSuccess('Destination category deleted successfully!');
+        loadDestinations();
+    } catch (error) {
+        console.error('Error deleting destination:', error);
+        uiHelpers.showError('Failed to delete destination category');
+    }
+}
+
+async function saveDestination() {
+    const form = document.getElementById('destinationForm');
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+    
+    const data = {
+        type: document.getElementById('destination-type').value,
+        title: document.getElementById('destination-title').value.trim(),
+        description: document.getElementById('destination-description').value.trim(),
+        order: parseInt(document.getElementById('destination-order').value),
+        isActive: document.getElementById('destination-status').value === 'true'
+    };
+    
+    try {
+        if (editingDestinationId) {
+            await destinationCategoriesAPI.update(editingDestinationId, data);
+            uiHelpers.showSuccess('Destination category updated successfully!');
+        } else {
+            await destinationCategoriesAPI.create(data);
+            uiHelpers.showSuccess('Destination category created successfully!');
+        }
+        
+        bootstrap.Modal.getInstance(document.getElementById('destinationModal')).hide();
+        loadDestinations();
+    } catch (error) {
+        console.error('Error saving destination:', error);
+        uiHelpers.showError('Failed to save destination category');
+    }
+}
+
+function formatDestinationType(type) {
+    const types = {
+        'ENVIRONMENT': 'Environment',
+        'DIFFICULTY': 'Difficulty',
+        'SEASONAL': 'Seasonal',
+        'POPULAR': 'Popular'
+    };
+    return types[type] || type;
+}
+
+

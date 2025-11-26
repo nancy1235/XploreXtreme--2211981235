@@ -7,6 +7,8 @@ import { UsersModule } from './users/users.module';
 import { ActivitiesModule } from './activities/activities.module';
 import { BookingsModule } from './bookings/bookings.module';
 import { TestimonialsModule } from './testimonials/testimonials.module';
+import { AdventureStylesModule } from './adventure-styles/adventure-styles.module';
+import { DestinationCategoriesModule } from './destination-categories/destination-categories.module';
 
 @Module({
   imports: [
@@ -19,6 +21,8 @@ import { TestimonialsModule } from './testimonials/testimonials.module';
     ActivitiesModule,
     BookingsModule,
     TestimonialsModule,
+    AdventureStylesModule,
+    DestinationCategoriesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

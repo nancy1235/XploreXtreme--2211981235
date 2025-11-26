@@ -84,6 +84,34 @@ model Testimonial {
   @@map("testimonials")
 }
 
+model AdventureStyle {
+  id          Int      @id @default(autoincrement())
+  title       String   
+  description String
+  icon        String   // Font Awesome icon class (e.g., 'fas fa-user-astronaut')
+  gradient    String   // CSS gradient (e.g., 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)')
+  features    Json     // Array of feature strings
+  order       Int      @default(0) // Display order
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("adventure_styles")
+}
+
+model DestinationCategory {
+  id          Int      @id @default(autoincrement())
+  type        DestinationType // environment, difficulty, seasonal, popular
+  title       String   
+  description String
+  order       Int      @default(0)
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("destination_categories")
+}
+
 enum Role {
   CUSTOMER
   ADMIN
@@ -107,4 +135,13 @@ enum BookingStatus {
   COMPLETED
 
   @@map("booking_status")
+}
+
+enum DestinationType {
+  ENVIRONMENT
+  DIFFICULTY
+  SEASONAL
+  POPULAR
+
+  @@map("destination_type")
 }

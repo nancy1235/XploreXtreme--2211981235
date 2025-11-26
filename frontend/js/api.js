@@ -194,6 +194,79 @@ const testimonialsAPI = {
   },
 };
 
+// ============= ADVENTURE STYLES API =============
+const adventureStylesAPI = {
+  // Get all adventure styles
+  getAll: async (isActive = true) => {
+    const params = {};
+    if (isActive !== null) params.isActive = isActive;
+    
+    const response = await api.get('/adventure-styles', { params });
+    return response.data;
+  },
+
+  // Get single adventure style by ID
+  getById: async (id) => {
+    const response = await api.get(`/adventure-styles/${id}`);
+    return response.data;
+  },
+
+  // Create new adventure style (admin only)
+  create: async (styleData) => {
+    const response = await api.post('/adventure-styles', styleData);
+    return response.data;
+  },
+
+  // Update adventure style (admin only)
+  update: async (id, styleData) => {
+    const response = await api.patch(`/adventure-styles/${id}`, styleData);
+    return response.data;
+  },
+
+  // Delete adventure style (admin only)
+  delete: async (id) => {
+    const response = await api.delete(`/adventure-styles/${id}`);
+    return response.data;
+  },
+};
+
+// ============= DESTINATION CATEGORIES API =============
+const destinationCategoriesAPI = {
+  // Get all destination categories
+  getAll: async (type = null, isActive = null) => {
+    const params = {};
+    if (type) params.type = type;
+    if (isActive !== null) params.isActive = isActive;
+    
+    const response = await api.get('/destination-categories', { params });
+    return response.data;
+  },
+
+  // Get single destination category by ID
+  getById: async (id) => {
+    const response = await api.get(`/destination-categories/${id}`);
+    return response.data;
+  },
+
+  // Create new destination category (admin only)
+  create: async (data) => {
+    const response = await api.post('/destination-categories', data);
+    return response.data;
+  },
+
+  // Update destination category (admin only)
+  update: async (id, data) => {
+    const response = await api.patch(`/destination-categories/${id}`, data);
+    return response.data;
+  },
+
+  // Delete destination category (admin only)
+  delete: async (id) => {
+    const response = await api.delete(`/destination-categories/${id}`);
+    return response.data;
+  },
+};
+
 // ============= UI HELPER FUNCTIONS =============
 const uiHelpers = {
   // Show success message

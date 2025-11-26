@@ -411,7 +411,7 @@ async function uploadImagesToServer() {
         const response = await axios.post('http://localhost:3000/activities/upload', formData, {
             headers: {
                 'Content-Type': 'multipart/form-data',
-                'Authorization': `Bearer ${localStorage.getItem('token')}`
+                'Authorization': `Bearer ${localStorage.getItem('access_token')}`
             }
         });
         
@@ -426,76 +426,79 @@ async function uploadImagesToServer() {
  * Gather form data
  */
 function gatherFormData(uploadedImageUrls = []) {
-    // Use uploaded image URLs if available, otherwise fall back to URL input
-    let imageUrl = document.getElementById('imageUrl').value;
+    // Get description content
+    const description = tinymce.get('description') 
+        ? tinymce.get('description').getContent() 
+        : document.getElementById('description').value.trim();
     
-    // Priority: uploaded images > manual URL > placeholder
-    if (uploadedImageUrls.length > 0) {
-        imageUrl = uploadedImageUrls[0]; // Use first uploaded image as main
-    } else if (!imageUrl) {
-        imageUrl = 'https://via.placeholder.com/800x600?text=Activity+Image';
-    }
-    
-    return {
+    // Build base data object - only fields that exist in database
+    const data = {
         title: document.getElementById('title').value.trim(),
-        description: tinymce.get('description') ? tinymce.get('description').getContent() : document.getElementById('description').value.trim(),
+        description: description,
         category: document.getElementById('category').value,
         price: parseFloat(document.getElementById('price').value),
         duration: document.getElementById('duration').value.trim(),
         location: document.getElementById('location').value.trim(),
-        imageUrl: imageUrl,
-        isActive: document.getElementById('isActive').value === 'true',
-        // Additional fields that can be stored in a JSON field or separate table
-        metadata: {
-            images: uploadedImageUrls, // Store all uploaded image URLs
-            groupSize: document.getElementById('groupSize').value,
-            meetingPoint: document.getElementById('meetingPoint').value,
-            address: document.getElementById('address').value,
-            difficulty: document.getElementById('difficulty').value,
-            ageRestriction: document.getElementById('ageRestriction').value,
-            included: includedItems,
-            toBring: bringItems,
-            cancellationPolicy: document.getElementById('cancellationPolicy').value,
-            availability: document.getElementById('availability').value,
-            season: document.getElementById('season').value
-        }
+        isActive: document.getElementById('isActive').value === 'true'
     };
+    
+    // Handle imageUrl
+    if (uploadedImageUrls.length > 0) {
+        data.imageUrl = uploadedImageUrls[0];
+    } else if (!editingActivityId) {
+        // Create mode - must have an image
+        data.imageUrl = 'https://via.placeholder.com/800x600?text=Activity+Image';
+    }
+    // In edit mode without new images, imageUrl is omitted to preserve existing
+    
+    return data;
 }
 
 // Enter edit mode: fetch existing activity and prefill form
 async function enterEditMode(id) {
     try {
+        console.log('Fetching activity with ID:', id);
         const activity = await activitiesAPI.getById(id);
-        if (!activity) return;
+        console.log('Activity loaded:', activity);
+        
+        if (!activity) {
+            alert('Activity not found');
+            return;
+        }
 
         // Prefill basic fields
         document.getElementById('title').value = activity.title || '';
-        if (tinymce.get('description')) {
+        
+        // Wait for TinyMCE to be ready
+        if (typeof tinymce !== 'undefined' && tinymce.get('description')) {
             tinymce.get('description').setContent(activity.description || '');
         } else {
-            document.getElementById('description').value = activity.description || '';
+            // TinyMCE not ready, set it after initialization
+            setTimeout(() => {
+                if (tinymce.get('description')) {
+                    tinymce.get('description').setContent(activity.description || '');
+                } else {
+                    document.getElementById('description').value = activity.description || '';
+                }
+            }, 1000);
         }
+        
         document.getElementById('category').value = activity.category || '';
         document.getElementById('price').value = activity.price || '';
         document.getElementById('duration').value = activity.duration || '';
         document.getElementById('location').value = activity.location || '';
-        document.getElementById('imageUrl').value = activity.imageUrl || '';
         document.getElementById('isActive').value = activity.isActive ? 'true' : 'false';
 
-        // Metadata lists
-        includedItems = activity.metadata?.included || [];
-        bringItems = activity.metadata?.toBring || [];
-        renderIncludedItems();
-        renderBringItems();
-
-        // Update heading & button text if present
-        const pageTitleEl = document.getElementById('page-title');
-        if (pageTitleEl) pageTitleEl.textContent = 'Edit Activity';
+        // Update heading & button text
+        const pageTitleEl = document.querySelector('.header-section h2');
+        if (pageTitleEl) pageTitleEl.innerHTML = '<i class="fas fa-edit me-2"></i>Edit Activity';
         const submitBtn = document.querySelector('#create-activity-form button[type="submit"]');
         if (submitBtn) submitBtn.innerHTML = '<i class="fas fa-save me-2"></i>Update Activity';
     } catch (error) {
         console.error('Failed to load activity for edit:', error);
-        alert('Failed to load activity data for editing.');
+        console.error('Error details:', error.response?.data || error.message);
+        alert('Failed to load activity data for editing. Error: ' + (error.response?.data?.message || error.message));
+        window.location.href = 'admin-dashboard.html?section=activities';
     }
 }
 
@@ -503,7 +506,7 @@ async function enterEditMode(id) {
  * Validate form
  */
 function validateForm() {
-    const required = ['title', 'description', 'category', 'price', 'duration', 'location'];
+    const required = ['title', 'category', 'price', 'duration', 'location'];
     
     for (const fieldId of required) {
         const field = document.getElementById(fieldId);
@@ -522,9 +525,12 @@ function validateForm() {
         return false;
     }
     
-    // Description length
+    // Description validation - only if editing mode, description is optional
+    // In create mode, description is required
     const description = tinymce.get('description') ? tinymce.get('description').getContent({format: 'text'}).trim() : document.getElementById('description').value.trim();
-    if (description.length < 20) {
+    
+    if (!editingActivityId && description.length < 20) {
+        // Only enforce minimum in create mode
         alert('Description should be at least 20 characters for quality');
         if (tinymce.get('description')) {
             tinymce.get('description').focus();
@@ -533,8 +539,9 @@ function validateForm() {
         }
         return false;
     }
-    if (description.length > 500) {
-        alert('Description exceeds 500 character limit');
+    
+    if (description.length > 5000) {
+        alert('Description exceeds 5000 character limit');
         if (tinymce.get('description')) {
             tinymce.get('description').focus();
         } else {
@@ -543,15 +550,9 @@ function validateForm() {
         return false;
     }
 
-    // Validate image URL or uploads
-    const imageUrl = document.getElementById('imageUrl').value.trim();
-    if (!imageUrl && uploadedImages.length === 0) {
-        alert('Please provide at least one image (URL or upload)');
-        return false;
-    }
-    if (imageUrl && !isValidUrl(imageUrl)) {
-        alert('Please provide a valid image URL (http/https)');
-        document.getElementById('imageUrl').focus();
+    // Validate images - only required in create mode, optional in edit mode
+    if (!editingActivityId && uploadedImages.length === 0) {
+        alert('Please upload at least one image');
         return false;
     }
     
