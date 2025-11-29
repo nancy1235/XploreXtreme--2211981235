@@ -1,0 +1,94 @@
+/* Shared Navbar Styles */
+.navbar {
+  padding: 8px 0;
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  padding: 6px 0;
+}
+
+.navbar-logo {
+  height: 40px;
+  width: auto;
+}
+
+.nav-link {
+  color: #495057;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: #28a745;
+}
+
+.nav-link.active {
+  color: #28a745;
+  font-weight: normal;
+}
+
+.dropdown-menu {
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.dropdown-item {
+  color: #495057;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(40, 167, 69, 0.1);
+  color: #28a745;
+}
+
+.auth-buttons .btn {
+  border-radius: 5px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.auth-buttons .btn-outline-success {
+  border-width: 2px;
+}
+
+.auth-buttons .btn-outline-success:hover {
+  background: rgba(40, 167, 69, 0.1);
+  color: #28a745;
+  border-color: #28a745;
+  box-shadow: none;
+}
+
+.auth-buttons .btn-success:hover {
+  background: #218838;
+  box-shadow: 0 4px 8px rgba(40, 167, 69, 0.2);
+}
+
+@media (max-width: 991.98px) {
+  .navbar-nav {
+    padding: 1rem 0;
+  }
+  
+  .navbar-logo {
+    height: 35px;
+  }
+  
+  .auth-buttons {
+    padding-bottom: 1rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    margin-top: 0.5rem;
+    justify-content: center;
+  }
+  
+  .nav-item {
+    text-align: center;
+  }
+  
+  .nav-link.active {
+    background: rgba(40, 167, 69, 0.1);
+    border-radius: 5px;
+  }
+}
