@@ -60,6 +60,9 @@ function showSection(section, evt) {
         case 'destinations':
             loadDestinations();
             break;
+        case 'regions':
+            loadRegions();
+            break;
         case 'bookings':
             loadAllBookings();
             break;
@@ -589,9 +592,69 @@ function formatDestinationType(type) {
         'ENVIRONMENT': 'Environment',
         'DIFFICULTY': 'Difficulty',
         'SEASONAL': 'Seasonal',
-        'POPULAR': 'Popular'
+        'POPULAR': 'Popular',
+        'TRENDING': 'Trending'
     };
     return types[type] || type;
+}
+
+// ================= REGIONS MANAGEMENT =================
+let editingRegionId = null;
+
+async function loadRegions() {
+    try {
+        // Get activities and group by location (same as destinations page)
+        const activities = await activitiesAPI.getAll();
+        const tbody = document.getElementById('regions-table');
+        if (!tbody) return;
+        
+        // Group by location
+        const byLocation = {};
+        activities.forEach(a => {
+            const loc = (a.location || 'Unknown').trim();
+            if (!byLocation[loc]) byLocation[loc] = [];
+            byLocation[loc].push(a);
+        });
+        
+        const regions = Object.keys(byLocation).map((loc, index) => ({
+            name: loc,
+            activityCount: byLocation[loc].length,
+            activities: byLocation[loc]
+        }));
+        
+        if (!regions.length) {
+            tbody.innerHTML = '<tr><td colspan="4" class="text-center">No regions found (no activities with locations)</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = regions.map(r => `
+            <tr>
+                <td><strong>${r.name}</strong></td>
+                <td>${r.activityCount}</td>
+                <td class="text-muted small">${r.activities.slice(0, 3).map(a => a.title).join(', ')}</td>
+                <td class="table-actions">
+                    <button class="btn btn-sm btn-primary" onclick="editRegionActivities('${r.name}')">
+                        <i class="fas fa-eye"></i> View Activities
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    } catch (error) {
+        console.error('Error loading regions:', error);
+        uiHelpers.showError('Failed to load regions');
+    }
+}
+
+function editRegionActivities(regionName) {
+    // Navigate to activities section and filter by location
+    showSection('activities');
+    setTimeout(() => {
+        const searchInput = document.querySelector('#activities-section input[type="search"]');
+        if (searchInput) {
+            searchInput.value = regionName;
+            searchInput.dispatchEvent(new Event('input'));
+        }
+    }, 300);
 }
 
 

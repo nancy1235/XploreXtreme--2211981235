@@ -142,6 +142,20 @@ enum DestinationType {
   DIFFICULTY
   SEASONAL
   POPULAR
+  TRENDING
 
   @@map("destination_type")
+}
+
+model Region {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  imageUrl    String?
+  isFeatured  Boolean  @default(false) @map("is_featured")
+  order       Int      @default(0)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("regions")
 }

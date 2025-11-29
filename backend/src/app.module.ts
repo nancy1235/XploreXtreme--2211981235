@@ -9,6 +9,7 @@ import { BookingsModule } from './bookings/bookings.module';
 import { TestimonialsModule } from './testimonials/testimonials.module';
 import { AdventureStylesModule } from './adventure-styles/adventure-styles.module';
 import { DestinationCategoriesModule } from './destination-categories/destination-categories.module';
+import { RegionsModule } from './regions/regions.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { DestinationCategoriesModule } from './destination-categories/destinatio
     TestimonialsModule,
     AdventureStylesModule,
     DestinationCategoriesModule,
+    RegionsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

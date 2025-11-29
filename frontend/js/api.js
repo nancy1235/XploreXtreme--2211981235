@@ -267,6 +267,13 @@ const destinationCategoriesAPI = {
   },
 };
 
+const regionsAPI = {
+  getAll: (params = {}) => api.get('/regions', { params }).then(r => r.data),
+  getById: (id) => api.get(`/regions/${id}`).then(r => r.data),
+  create: (payload) => api.post('/regions', payload).then(r => r.data),
+  update: (id, payload) => api.patch(`/regions/${id}`, payload).then(r => r.data),
+  delete: (id) => api.delete(`/regions/${id}`).then(r => r.data),
+};
 // ============= UI HELPER FUNCTIONS =============
 const uiHelpers = {
   // Show success message
@@ -343,3 +350,13 @@ const uiHelpers = {
 document.addEventListener('DOMContentLoaded', () => {
   uiHelpers.updateAuthUI();
 });
+
+// Make APIs globally available (required for admin dashboard and other pages)
+window.authAPI = authAPI;
+window.activitiesAPI = activitiesAPI;
+window.bookingsAPI = bookingsAPI;
+window.testimonialsAPI = testimonialsAPI;
+window.adventureStylesAPI = adventureStylesAPI;
+window.destinationCategoriesAPI = destinationCategoriesAPI;
+window.regionsAPI = regionsAPI;
+window.uiHelpers = uiHelpers;

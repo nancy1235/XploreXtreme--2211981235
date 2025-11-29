@@ -28,7 +28,12 @@
     function regionCard(loc, acts){
       const sample = acts.slice(0,3).map(a=>escapeHtml(a.title)).join(', ') || 'Adventures available';
       const tag = loc.length>10? 'Travel' : 'Explore';
-      return `<div class="col-md-4"><div class="destination-card p-3 h-100 bg-light">\n      <h5 class="fw-bold mb-1">${escapeHtml(loc)}</h5>\n      <p class="small text-muted mb-2">${sample}</p>\n      <div><span class="tag-badge">${tag}</span><span class="tag-badge">${acts.length} activities</span></div>\n      <a href="offer.html" class="small-link text-success fw-semibold">View activities →</a>\n    </div></div>`;
+      return `<div class="col-md-4"><div class="destination-card p-3 h-100 bg-light">
+      <h5 class="fw-bold mb-1">${escapeHtml(loc)}</h5>
+      <p class="small text-muted mb-2">${sample}</p>
+      <div><span class="tag-badge">${tag}</span><span class="tag-badge">${acts.length} activities</span></div>
+      <a href="offer.html" class="small-link text-success fw-semibold">View activities →</a>
+    </div></div>`;
     }
 
   function groupBy(arr, fn){
