@@ -563,7 +563,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="col-md-6 col-lg-4">
               <div class="card h-100 shadow-sm offer-card">
                 <div class="position-relative overflow-hidden">
-                  <img src="${activity.imageUrl}" class="card-img-top" alt="${activity.title}" style="height: 250px; object-fit: cover;">
+                  <img src="${urlHelpers.image(activity.imageUrl)}" class="card-img-top" alt="${activity.title}" style="height: 250px; object-fit: cover;">
                   <div class="badge bg-success text-white position-absolute px-3 py-2 fs-6" style="top: 15px; right: 15px;">
                     ${activity.isActive ? 'AVAILABLE' : 'SOLD OUT'}
                   </div>

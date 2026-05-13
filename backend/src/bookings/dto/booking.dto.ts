@@ -31,7 +31,7 @@ export class UpdateBookingDto {
   @ApiProperty({ example: '2024-12-26T10:00:00Z', required: false })
   @IsOptional()
   @IsDateString()
-  bookingDate?: string;
+  bookingDate?: string; 
 
   @ApiProperty({ example: 3, required: false })
   @IsOptional()

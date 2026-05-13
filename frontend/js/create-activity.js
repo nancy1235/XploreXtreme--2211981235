@@ -408,7 +408,8 @@ async function uploadImagesToServer() {
     });
     
     try {
-        const response = await axios.post('http://localhost:3000/activities/upload', formData, {
+        const uploadUrl = (window.API_BASE_URL || 'http://localhost:3000') + '/activities/upload';
+        const response = await axios.post(uploadUrl, formData, {
             headers: {
                 'Content-Type': 'multipart/form-data',
                 'Authorization': `Bearer ${localStorage.getItem('access_token')}`

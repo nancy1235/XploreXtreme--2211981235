@@ -1,5 +1,7 @@
 // API Base URL
 const API_BASE_URL = 'http://localhost:3000';
+// Expose for other scripts (non-module scripts can still read const, but be explicit)
+window.API_BASE_URL = API_BASE_URL;
 
 // Axios instance with default config
 const api = axios.create({
@@ -360,3 +362,15 @@ window.adventureStylesAPI = adventureStylesAPI;
 window.destinationCategoriesAPI = destinationCategoriesAPI;
 window.regionsAPI = regionsAPI;
 window.uiHelpers = uiHelpers;
+// URL helpers for assets
+const urlHelpers = {
+  image: (pathOrUrl) => {
+    if (!pathOrUrl) return '';
+    // If already absolute (http/https), return as is
+    if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+    // Normalize leading slash
+    const normalized = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`;
+    return `${API_BASE_URL}${normalized}`;
+  },
+};
+window.urlHelpers = urlHelpers;

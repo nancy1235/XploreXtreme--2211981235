@@ -11,8 +11,8 @@ async function bootstrap() {
   // Enable CORS
   app.enableCors();
 
-  // Serve static files from uploads folder
-  app.useStaticAssets(join(__dirname, '..', 'uploads'), {
+  // Serve static files from uploads folder (use project root for reliability)
+  app.useStaticAssets(join(process.cwd(), 'uploads'), {
     prefix: '/uploads',
   });
 
